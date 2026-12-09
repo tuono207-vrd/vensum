@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VensuM. release.drop — Pokémon TCG DE Radar</title>
+  <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/wjqWVzGv/1796233564040.jpg" />
+  <link rel="apple-touch-icon" href="https://i.postimg.cc/wjqWVzGv/1796233564040.jpg" />
+  <meta property="og:title" content="VensuM. release.drop — Pokémon TCG DE Radar" />
+  <meta property="og:image" content="https://i.postimg.cc/wjqWVzGv/1796233564040.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #0b070e;
+      --bg-surface: #140d19;
+      --bg-elevated: #1e1426;
+      --berry-primary: #8e2458;
+      --berry-glow: #b83374;
+      --copper-primary: #d97742;
+      --copper-light: #f29d6d;
+      --border-glow: rgba(217, 119, 66, 0.25);
+    }
+
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      background-image: 
+        radial-gradient(circle at 15% 0%, rgba(142, 36, 88, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(217, 119, 66, 0.14) 0%, transparent 40%);
+      color: #f6f1f8;
+      min-height: 100vh;
+    }
+
+    /* 3D V-Logo Emblem */
+    .logo-3d-wrapper {
+      perspective: 700px;
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: rotateY(-10deg) rotateX(6deg) translateY(0px); }
+      50% { transform: rotateY(10deg) rotateX(-4deg) translateY(-1.5px); }
+    }
+    .logo-3d-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 25%, #19141d 0%, #09080c 80%, #050407 100%);
+      border: 1.5px solid rgba(201, 122, 66, 0.45);
+      box-shadow: 
+        0 8px 20px -4px rgba(0, 0, 0, 0.85),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      animation: floatLogo 5.5s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+    .brand-home-btn:hover .logo-3d-box {
+      animation-play-state: paused;
+      transform: rotateY(0deg) rotateX(0deg) scale(1.06);
+    }
+    .brand-home-btn:active {
+      transform: scale(0.98);
+    }
+    .logo-v-svg {
+      transform: translateZ(8px);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+    }
+
+    @keyframes cardFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(28, 18, 36, 0.92), rgba(18, 11, 24, 0.96));
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Ruhige, edle Berry-Copper-Akzentlinien statt bunter Regenbogen-Laufbalken */
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #8e2458 0%, #d97742 100%);
+      opacity: 0.88;
+    }
+
+    .card-bar-restock::before {
+      background: linear-gradient(90deg, #d97742 0%, #f59e0b 100%);
+    }
+
+    .card-bar-preorder::before {
+      background: linear-gradient(90deg, #8e2458 0%, #d97742 100%);
+    }
+
+    .card-bar-announced::before {
+      background: linear-gradient(90deg, #6b1d45 0%, #b83374 100%);
+    }
+
+    .drop-card-anim {
+      animation: cardFadeUp 0.35s ease both;
+    }
+    .drop-card-anim:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(142, 36, 88, 0.28);
+    }
+
+    .hero-spotlight {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #24132e 0%, #150c1c 65%, #23141c 100%);
+      border: 1px solid rgba(217, 119, 66, 0.45);
+      box-shadow: 0 16px 40px -8px rgba(142, 36, 88, 0.35);
+    }
+
+    .hero-spotlight::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, #8e2458 0%, #d97742 55%, #f29d6d 100%);
+    }
+
+    .copper-gradient-text {
+      background: linear-gradient(90deg, #f5a678, #d97742);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-berry-copper {
+      background: linear-gradient(135deg, #8e2458, #d97742);
+      box-shadow: 0 4px 15px rgba(217, 119, 66, 0.3);
+      transition: all 0.2s ease;
+    }
+    .btn-berry-copper:active {
+      transform: scale(0.97);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="pb-14">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#0b070e]/90 border-b border-orange-500/20">
+    <div class="max-w-2xl mx-auto px-4 pt-3 pb-2.5 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <!-- Klickbares Logo -> Zurück zur Grundstartseite -->
+        <button type="button" onclick="resetToHome()" title="Zurück zur Grundstartseite" class="brand-home-btn flex items-center gap-3 text-left cursor-pointer focus:outline-none transition">
+          <div class="logo-3d-wrapper">
+            <div class="logo-3d-box">
+              <svg class="logo-v-svg w-9 h-9" viewBox="0 0 36 36" fill="none">
+                <defs>
+                  <linearGradient id="vGoldFrame" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f3b27a"/>
+                    <stop offset="50%" stop-color="#c97a42"/>
+                    <stop offset="100%" stop-color="#8b4a24"/>
+                  </linearGradient>
+                  <linearGradient id="vBerryFill" x1="18" y1="10" x2="18" y2="23" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#6e1945"/>
+                    <stop offset="100%" stop-color="#3a0b24"/>
+                  </linearGradient>
+                  <radialGradient id="vDotSphere" cx="38%" cy="32%" r="65%">
+                    <stop offset="0%" stop-color="#ffd5ad"/>
+                    <stop offset="45%" stop-color="#d47e43"/>
+                    <stop offset="100%" stop-color="#6b3114"/>
+                  </radialGradient>
+                </defs>
+                <rect x="6" y="6" width="24" height="24" rx="6.5" stroke="url(#vGoldFrame)" stroke-width="1.75" fill="rgba(10, 8, 13, 0.85)"/>
+                <path d="M11.6 10.8H14.8L18 18.6L21.2 10.8H24.4L19.4 22.1H16.6L11.6 10.8Z" fill="url(#vBerryFill)" stroke="url(#vGoldFrame)" stroke-width="1.15" stroke-linejoin="round"/>
+                <circle cx="18" cy="25.2" r="1.75" fill="url(#vDotSphere)"/>
+              </svg>
+            </div>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-2xl bg-[#09080c]/95 border border-white/[0.07] hover:border-orange-400/35 shadow-inner transition">
+            <div class="flex items-center gap-1.5">
+              <span class="text-base sm:text-lg font-black tracking-tight text-[#8f1d54]">VensuM.</span>
+            </div>
+            <p class="text-[11px] font-medium tracking-widest text-[#c97a42] -mt-0.5">release.drop</p>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button id="favFilterBtn" onclick="toggleFavFilter()" class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#1a1522] border border-white/10 text-amber-300 text-xs font-bold transition hover:border-amber-400/40">
+            <span>★</span>
+            <span id="favCount" class="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-[11px] text-amber-300">0</span>
+          </button>
+          <button onclick="openAddModal()" title="Eigenen Release / Fund eintragen" class="w-9 h-9 rounded-full bg-[#3a162a] border border-pink-400/25 text-pink-200 font-bold text-lg flex items-center justify-center hover:bg-[#4e1d38] transition">
+            +
+          </button>
+          <button onclick="openStatsModal()" title="Radar-Statistik & Besucherzähler" class="w-9 h-9 rounded-full bg-[#1a1522] border border-white/10 text-purple-200/75 flex items-center justify-center hover:border-orange-400/40 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </button>
+          <button onclick="shareSite()" title="Seite teilen" aria-label="Seite teilen" class="w-9 h-9 rounded-full bg-[#1a1522] border border-white/10 text-purple-200/75 flex items-center justify-center hover:border-orange-400/40 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"/>
+              <circle cx="6" cy="12" r="3"/>
+              <circle cx="18" cy="19" r="3"/>
+              <path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Haupt-Navigation: Radar | Kalender | Zubehör & Schutz -->
+      <nav class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#140d19] border border-white/10">
+        <button id="nav-radar" onclick="switchMainView('radar')" class="py-2 px-2 rounded-xl text-xs font-extrabold btn-berry-copper text-white transition flex items-center justify-center gap-1.5">
+          <span>🔥</span><span>Release-Radar</span>
+        </button>
+        <button id="nav-calendar" onclick="switchMainView('calendar')" class="py-2 px-2 rounded-xl text-xs font-bold text-purple-200/75 hover:text-white transition flex items-center justify-center gap-1.5">
+          <span>📅</span><span>Kalender</span>
+        </button>
+        <button id="nav-gear" onclick="switchMainView('gear')" class="py-2 px-2 rounded-xl text-xs font-bold text-purple-200/75 hover:text-white transition flex items-center justify-center gap-1.5">
+          <span>🛡️</span><span>Zubehör</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 pt-5">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: RELEASE-RADAR (HAUPTANSICHT)       -->
+    <!-- ========================================== -->
+    <div id="view-radar" class="space-y-6">
+
+      <!-- Hero Spotlight Card -->
+      <section class="hero-spotlight rounded-3xl p-5 relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold mb-3">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Nächster bestätigter Deutschland-Release
+        </div>
+
+        <h1 class="text-xl sm:text-2xl font-black text-white leading-snug mb-2">
+          Pokémon Valentinstag Kollektion 2027 (DE)
+        </h1>
+        <p class="text-xs sm:text-sm text-purple-200/75 leading-relaxed mb-4">
+          Offizieller deutscher Verkaufsstart am <strong class="text-white">15. Januar 2027</strong>. Offizielle deutsche Valentinstag-Geschenkbox im aufklappbaren Briefkasten-Design: Enthält 20 Mini-Boosterpacks (je 3 Karten), 2 Valentins-Stickerbögen &amp; liebevolle Artworks mit Pikachu, Pummeluff &amp; Feelinara.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-purple-100">
+            Kollektion &amp; Tin
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-orange-500/20 border border-orange-400/30 text-xs font-extrabold text-orange-300">
+            UVP 24,99 €
+          </span>
+          <span class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-300">
+            🟢 UVP-Fair
+          </span>
+          <button onclick="openDetailModal('val27')" class="ml-auto px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition flex items-center gap-1">
+            Händler &amp; Details prüfen <span>→</span>
+          </button>
+        </div>
+
+        <!-- Live Countdown -->
+        <div class="rounded-2xl bg-black/40 border border-white/10 p-3.5 text-center">
+          <div class="text-[10px] font-extrabold uppercase tracking-widest text-purple-300/70 mb-2.5">
+            COUNTDOWN BIS RELEASE (09:00 MEZ)
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <div class="bg-[#1a1122] border border-white/5 rounded-xl py-2.5">
+              <div id="cd-days" class="text-xl sm:text-2xl font-black copper-gradient-text">--</div>
+              <div class="text-[10px] font-bold text-purple-300/60 mt-0.5">TAGE</div>
+            </div>
+            <div class="bg-[#1a1122] border border-white/5 rounded-xl py-2.5">
+              <div id="cd-hours" class="text-xl sm:text-2xl font-black copper-gradient-text">--</div>
+              <div class="text-[10px] font-bold text-purple-300/60 mt-0.5">STD</div>
+            </div>
+            <div class="bg-[#1a1122] border border-white/5 rounded-xl py-2.5">
+              <div id="cd-mins" class="text-xl sm:text-2xl font-black copper-gradient-text">--</div>
+              <div class="text-[10px] font-bold text-purple-300/60 mt-0.5">MIN</div>
+            </div>
+            <div class="bg-[#1a1122] border border-white/5 rounded-xl py-2.5">
+              <div id="cd-secs" class="text-xl sm:text-2xl font-black copper-gradient-text">--</div>
+              <div class="text-[10px] font-bold text-purple-300/60 mt-0.5">SEK</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Direkt-Radar (Top 12 Händler DE) -->
+      <section class="glass-card rounded-3xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-purple-200/80">
+            DIREKT-RADAR (TOP 12 HÄNDLER IN DE: MEISTGEKAUFT → SELTEN ONLINE)
+          </div>
+          <div class="inline-flex rounded-xl bg-black/50 p-1 border border-white/10">
+            <button id="sortPopBtn" onclick="setRetailerSort('pop')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#8e2458] text-white transition">
+              🔥 Meistgekauft
+            </button>
+            <button id="sortAlphaBtn" onclick="setRetailerSort('alpha')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-purple-300/70 hover:text-white transition">
+              A–Z
+            </button>
+          </div>
+        </div>
+
+        <div id="retailerGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      </section>
+
+      <!-- Such- und Filter-Steuerung -->
+      <section class="space-y-3">
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-300/50 text-sm">🔍</span>
+          <input 
+            id="searchInput" 
+            type="text" 
+            oninput="renderDrops()" 
+            placeholder="Set, Top-Trainer-Box, Kollektion oder Pokémon suchen..." 
+            class="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#160f1c] border border-orange-500/25 text-sm text-white placeholder-purple-300/45 focus:outline-none focus:border-orange-400"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <select id="typeFilter" onchange="renderDrops()" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#160f1c] border border-orange-500/25 text-sm text-purple-100 focus:outline-none focus:border-orange-400">
+            <option value="ALL">Alle Produktarten</option>
+            <option value="Kollektion & Tin">Kollektion &amp; Tin</option>
+            <option value="Hauptset / Display">Hauptset / Display</option>
+            <option value="Top-Trainer-Box">Top-Trainer-Box</option>
+            <option value="Spezial-Erweiterung">Spezial-Erweiterung</option>
+            <option value="Blister & Bundle">Blister &amp; Bundle</option>
+          </select>
+
+          <select id="dateSort" onchange="renderDrops()" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#160f1c] border border-orange-500/25 text-sm text-purple-100 focus:outline-none focus:border-orange-400">
+            <option value="ASC">Datum: Nächster zuerst</option>
+            <option value="DESC">Datum: Spätester zuerst</option>
+          </select>
+        </div>
+
+        <!-- Status Tabs + Filter für bereits erschienene Sets -->
+        <div class="space-y-2">
+          <div id="statusTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="setStatusTab('ALL', this)" class="status-tab active px-4 py-2 rounded-full text-xs font-extrabold btn-berry-copper text-white whitespace-nowrap">
+              Alle Drops (<span id="count-all">10</span>)
+            </button>
+            <button onclick="setStatusTab('Angekündigt', this)" class="status-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap hover:border-orange-400/40">
+              Angekündigt (<span id="count-announced">2</span>)
+            </button>
+            <button onclick="setStatusTab('Vorbestellbar', this)" class="status-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap hover:border-orange-400/40">
+              Vorbestellbar (<span id="count-preorder">7</span>)
+            </button>
+            <button onclick="setStatusTab('Restock-Radar', this)" class="status-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap hover:border-orange-400/40">
+              Restock-Radar (<span id="count-restock">1</span>)
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between px-1">
+            <button id="hideReleasedBtn" onclick="toggleHideReleased()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#160f1c] border border-white/10 text-xs font-bold text-purple-200/80 hover:border-orange-400/40 transition">
+              <span id="hideReleasedDot" class="w-2 h-2 rounded-full bg-purple-400/50"></span>
+              <span>Bereits erschienene ausblenden</span>
+            </button>
+            <span id="visibleDropCounter" class="text-[11px] font-semibold text-purple-300/60"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Release Liste -->
+      <section id="dropList" class="space-y-4"></section>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: INTERAKTIVER RELEASE-KALENDER      -->
+    <!-- ========================================== -->
+    <div id="view-calendar" class="hidden space-y-5">
+      <section class="glass-card rounded-3xl p-5">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-300">DE-RELEASE-KALENDER</div>
+            <h2 id="calMonthTitle" class="text-xl font-black text-white">Januar 2027</h2>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="changeCalMonth(-1)" class="w-9 h-9 rounded-xl bg-black/50 border border-white/15 text-white font-bold hover:border-orange-400/50 transition">‹</button>
+            <button onclick="resetCalMonth()" class="px-2.5 h-9 rounded-xl bg-black/50 border border-white/15 text-[11px] font-bold text-purple-200 hover:border-orange-400/50 transition">Start</button>
+            <button onclick="changeCalMonth(1)" class="w-9 h-9 rounded-xl bg-black/50 border border-white/15 text-white font-bold hover:border-orange-400/50 transition">›</button>
+          </div>
+        </div>
+
+        <!-- Kalender Filter -->
+        <div class="grid grid-cols-2 gap-2 mb-4">
+          <select id="calTypeFilter" onchange="renderCalendar()" class="w-full px-3 py-2 rounded-xl bg-black/45 border border-white/15 text-xs text-purple-100 focus:outline-none focus:border-orange-400">
+            <option value="ALL">Alle Produktarten</option>
+            <option value="Kollektion & Tin">Kollektion &amp; Tin</option>
+            <option value="Top-Trainer-Box">Top-Trainer-Box</option>
+            <option value="Hauptset / Display">Hauptset / Display</option>
+            <option value="Spezial-Erweiterung">Spezial-Erweiterung</option>
+            <option value="Blister & Bundle">Blister &amp; Bundle</option>
+          </select>
+          <select id="calStatusFilter" onchange="renderCalendar()" class="w-full px-3 py-2 rounded-xl bg-black/45 border border-white/15 text-xs text-purple-100 focus:outline-none focus:border-orange-400">
+            <option value="ALL">Alle Status</option>
+            <option value="Vorbestellbar">Vorbestellbar</option>
+            <option value="Angekündigt">Angekündigt</option>
+            <option value="Restock-Radar">Restock-Radar</option>
+          </select>
+        </div>
+
+        <!-- Wochentage -->
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold text-purple-300/60 mb-1.5">
+          <div>MO</div><div>DI</div><div>MI</div><div>DO</div><div>FR</div><div>SA</div><div>SO</div>
+        </div>
+
+        <!-- Tage-Raster -->
+        <div id="calGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+        <!-- Legende -->
+        <div class="flex flex-wrap items-center gap-3 mt-4 pt-3 border-t border-white/10 text-[11px] text-purple-200/75">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>Vorbestellbar</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>Angekündigt</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Restock</span>
+        </div>
+      </section>
+
+      <!-- Releases im gewählten Monat -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 id="calListHeading" class="text-xs font-extrabold uppercase tracking-wider text-purple-200/80">
+            Releases in diesem Monat
+          </h3>
+          <a href="https://www.tcgcheck.de/releases/index?tcg=pokemon" target="_blank" rel="noopener" class="text-[11px] font-bold text-orange-300 hover:underline">
+            TCGCheck News-Quelle ↗
+          </a>
+        </div>
+        <div id="calMonthDrops" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: ZUBEHÖR & SAMMLER-SCHUTZ           -->
+    <!-- ========================================== -->
+    <div id="view-gear" class="hidden space-y-5">
+      <section class="hero-spotlight rounded-3xl p-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 border border-orange-400/30 text-orange-300 text-xs font-bold mb-2.5">
+          🛡️ Sammler-Schutz &amp; Pflege
+        </div>
+        <h2 class="text-xl font-black text-white mb-1.5">Zubehör für Karten &amp; versiegelte Boxen</h2>
+        <p class="text-xs sm:text-sm text-purple-200/75 leading-relaxed">
+          Kuratierte Grundausstattung zum Schutz wertvoller Einzelkarten, Top-Trainer-Boxen (ETBs) und Booster-Displays – inklusive fairen Richtpreisen und Direkt-Suche.
+        </p>
+      </section>
+
+      <!-- Zubehör Filter -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="setGearFilter('ALL', this)" class="gear-tab px-4 py-2 rounded-full text-xs font-extrabold btn-berry-copper text-white whitespace-nowrap">
+          Alles Zubehör
+        </button>
+        <button onclick="setGearFilter('Karten-Schutz', this)" class="gear-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap">
+          Sleeves &amp; Toploader
+        </button>
+        <button onclick="setGearFilter('Boxen & Cases', this)" class="gear-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap">
+          ETB &amp; Display Cases
+        </button>
+        <button onclick="setGearFilter('Ordner & Pflege', this)" class="gear-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap">
+          Ordner &amp; Reinigung
+        </button>
+      </div>
+
+      <section id="gearList" class="space-y-4"></section>
+    </div>
+
+    <!-- Dezenter Footer mit Besucher-, Update- & Versions-Info -->
+    <footer class="mt-10 pt-5 border-t border-white/10 text-center space-y-2">
+      <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-purple-300/65">
+        <span>👁️ Radar-Aufrufe: <strong id="footerViews" class="text-orange-300">1</strong></span>
+        <span>•</span>
+        <span>🛒 Shop-Checks: <strong id="footerClicks" class="text-emerald-300">0</strong></span>
+        <span>•</span>
+        <a href="https://www.tcgcheck.de/" target="_blank" rel="noopener" class="text-purple-200/80 hover:text-orange-300 underline">
+          Release-Abgleich: TCGCheck.de ↗
+        </a>
+      </div>
+      <p class="text-[10px] text-purple-300/45">
+        VensuM. release.drop • <span class="text-orange-300/80 font-bold">Version 1.6</span> • Alle Angaben &amp; UVP-Preise ohne Gewähr
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- Toast-Benachrichtigung für Teilen / Kopieren -->
+  <div id="shareToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#1e1426] border border-orange-400/50 text-xs font-bold text-white shadow-2xl">
+    <span>✅</span>
+    <span id="shareToastText">Set-Info zum Teilen kopiert!</span>
+  </div>
+
+  <!-- Detail Modal für Händler, Richtpreise & Handy-QR-Code -->
+  <div id="detailModal" onclick="if(event.target === this) closeAllModals()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-5 sm:p-6 border border-orange-500/40 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <span id="modalBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300"></span>
+        <div class="flex items-center gap-2">
+          <button id="modalShareBtn" onclick="" title="Set teilen" aria-label="Set teilen" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-orange-500/25 border border-white/15 text-xs font-bold text-orange-200 flex items-center gap-1 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>
+          </button>
+          <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20">✕</button>
+        </div>
+      </div>
+      <div id="modalCode" class="text-xs font-extrabold text-orange-300 mb-1"></div>
+      <h2 id="modalTitle" class="text-xl font-black text-white mb-2"></h2>
+      <p id="modalDesc" class="text-sm text-purple-200/80 mb-3 leading-relaxed"></p>
+
+      <!-- UVP-Preis-Ampel -->
+      <div id="modalPriceAdvice" class="px-3.5 py-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 text-xs text-emerald-200 mb-4 leading-snug"></div>
+      
+      <div class="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-black/40 border border-white/10 mb-4">
+        <div>
+          <div class="text-[10px] uppercase font-bold text-purple-300/60">DE-Release</div>
+          <div id="modalDate" class="text-sm font-extrabold text-white mt-0.5"></div>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase font-bold text-purple-300/60">Offizielle UVP / Richtpreis</div>
+          <div id="modalUvp" class="text-sm font-extrabold text-orange-300 mt-0.5"></div>
+        </div>
+      </div>
+
+      <!-- Handy QR-Code Box -->
+      <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-black/50 border border-orange-400/25 mb-5">
+        <img id="modalQrImg" src="" alt="Shop QR Code" class="w-20 h-20 rounded-xl bg-white p-1 shrink-0" />
+        <div>
+          <div class="text-xs font-extrabold text-white mb-0.5">Handy-Schnellzugriff (QR-Code)</div>
+          <div id="modalQrLabel" class="text-[11px] text-purple-200/75 leading-snug mb-1.5">
+            Scanne den QR-Code oder öffne direkt die geprüfte Shop-Übersicht.
+          </div>
+          <a id="modalQrDirectBtn" href="#" target="_blank" rel="noopener" onclick="trackShopClick()" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg btn-berry-copper text-[11px] font-extrabold text-white">
+            Zum Shop &amp; QR ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="text-xs font-extrabold uppercase tracking-wider text-purple-200/75 mb-2.5">
+        Händler-Check &amp; Direkt-Links (DE):
+      </div>
+      <div id="modalRetailerLinks" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- Modal zum Hinzufügen eigener Drops / Releases -->
+  <div id="addModal" onclick="if(event.target === this) closeAllModals()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-5 sm:p-6 border border-orange-500/40">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-black text-white">Neuen Drop eintragen</h2>
+        <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center">✕</button>
+      </div>
+      <form onsubmit="saveCustomDrop(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-purple-200/80 mb-1">Produktname (DE)</label>
+          <input id="newTitle" required type="text" placeholder="z.B. Mega-Entwicklung Top-Trainer-Box (DE)" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-purple-200/80 mb-1">Produktart</label>
+            <select id="newType" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+              <option value="Kollektion & Tin">Kollektion &amp; Tin</option>
+              <option value="Top-Trainer-Box">Top-Trainer-Box</option>
+              <option value="Hauptset / Display">Hauptset / Display</option>
+              <option value="Spezial-Erweiterung">Spezial-Erweiterung</option>
+              <option value="Blister & Bundle">Blister &amp; Bundle</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-purple-200/80 mb-1">Status</label>
+            <select id="newStatus" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+              <option value="Vorbestellbar">Vorbestellbar</option>
+              <option value="Angekündigt">Angekündigt</option>
+              <option value="Restock-Radar">Restock-Radar</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-purple-200/80 mb-1">Release-Datum</label>
+            <input id="newDate" required type="date" value="2027-02-12" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-purple-200/80 mb-1">UVP (€)</label>
+            <input id="newUvp" required type="text" placeholder="54,99 €" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-purple-200/80 mb-1">Beschreibung / Inhalt</label>
+          <textarea id="newDesc" rows="2" placeholder="Kurze Info zu Boostern, Promokarten oder Händler-Funden..." class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl btn-berry-copper text-sm font-extrabold text-white mt-2">
+          In den Radar übernehmen
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Statistik & Update-Quellen Modal -->
+  <div id="statsModal" onclick="if(event.target === this) closeAllModals()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-5 sm:p-6 border border-orange-500/40 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-black text-white">Radar-Statistik &amp; Quellen</h2>
+        <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="p-3 rounded-2xl bg-black/45 border border-white/10">
+          <div id="statViews" class="text-xl font-black copper-gradient-text">1</div>
+          <div class="text-[10px] font-bold text-purple-300/70 mt-0.5">AUFRUFE</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-black/45 border border-white/10">
+          <div id="statClicks" class="text-xl font-black text-emerald-300">0</div>
+          <div class="text-[10px] font-bold text-purple-300/70 mt-0.5">SHOP-KLICKS</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-black/45 border border-white/10">
+          <div id="statFavs" class="text-xl font-black text-amber-300">0</div>
+          <div class="text-[10px] font-bold text-purple-300/70 mt-0.5">MERKLISTE</div>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-black/40 border border-white/10 space-y-2">
+        <div class="text-xs font-extrabold text-white">Externe Release- &amp; News-Quellen</div>
+        <p class="text-[11px] text-purple-200/75 leading-relaxed">
+          Prüfe hier schnell neue DE-Ankündigungen und trage sie bei Bedarf über das <strong class="text-white">+</strong> oben rechts ein:
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="https://www.tcgcheck.de/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-orange-500/20 border border-orange-400/30 text-xs font-bold text-orange-200">
+            TCGCheck Hauptseite ↗
+          </a>
+          <a href="https://www.tcgcheck.de/releases/index?tcg=pokemon" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-purple-500/20 border border-purple-400/30 text-xs font-bold text-purple-200">
+            TCGCheck Kalender ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Hilfsfunktion: Bereinigt Suchbegriffe von 2026/2027, damit Shop-Suchen keine 0-Treffer-Seiten öffnen
+    function cleanShopTerm(raw) {
+      return (raw || '')
+        .replace(/\b202[6-9]\b/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // Hilfsfunktion: Geprüfte Cardmarket-Kategorie je Produkttyp (verhindert leere Cardmarket-Seiten!)
+    function getSafeCardmarketUrl(drop) {
+      if (drop && drop.cardmarketUrl) return drop.cardmarketUrl;
+      const t = (drop && drop.type) || '';
+      if (t === 'Top-Trainer-Box') return 'https://www.cardmarket.com/de/Pokemon/Products/Elite-Trainer-Boxes?language=3';
+      if (t === 'Hauptset / Display' || t === 'Spezial-Erweiterung') return 'https://www.cardmarket.com/de/Pokemon/Products/Booster-Boxes?language=3';
+      if (t === 'Kollektion & Tin') return 'https://www.cardmarket.com/de/Pokemon/Products/Box-Sets?language=3';
+      if (t === 'Blister & Bundle') return 'https://www.cardmarket.com/de/Pokemon/Products/Booster-Packs?language=3';
+      return 'https://www.cardmarket.com/de/Pokemon/Products/Sealed?language=3';
+    }
+
+    const retailers = [
+      {
+        rank: 1,
+        name: "Cardmarket DE",
+        tag: "Sealed-Kategorie DE",
+        isDirect: (drop) => Boolean(drop && drop.cardmarketUrl),
+        queryUrl: (q, drop) => getSafeCardmarketUrl(drop),
+        homeUrl: "https://www.cardmarket.com/de/Pokemon/Products/Sealed?language=3"
+      },
+      {
+        rank: 2,
+        name: "Card-Corner DE",
+        tag: "Direkt-Produkt / Vorbesteller",
+        isDirect: (drop) => Boolean(drop && drop.cardCornerUrl),
+        queryUrl: (q, drop) => (drop && drop.cardCornerUrl) ? drop.cardCornerUrl : "https://www.card-corner.de/pokemon-vorbestellung",
+        homeUrl: "https://www.card-corner.de/pokemon-vorbestellung"
+      },
+      {
+        rank: 3,
+        name: "Amazon DE",
+        tag: "Shop-Suche",
+        isDirect: () => false,
+        queryUrl: (q) => `https://www.amazon.de/s?k=${encodeURIComponent(cleanShopTerm(q) + ' Pokemon Deutsch')}`,
+        homeUrl: "https://www.amazon.de/s?k=Pokemon+Karten+Deutsch"
+      },
+      {
+        rank: 4,
+        name: "Smyths Toys DE",
+        tag: "UVP-Tipp",
+        isDirect: () => false,
+        queryUrl: (q) => `https://www.smythstoys.com/de/de-de/search/?text=${encodeURIComponent(cleanShopTerm(q))}`,
+        homeUrl: "https://www.smythstoys.com/de/de-de/spielzeug/action-und-spielsets/pokemon/pokemon-sammelkarten/c/SM06010305"
+      },
+      {
+        rank: 5,
+        name: "Gate to the Games",
+        tag: "Fachhändler DE",
+        isDirect: () => true,
+        queryUrl: () => "https://www.gate-to-the-games.de/Pokemon-Karten/Pokemon-Sammelkarten/",
+        homeUrl: "https://www.gate-to-the-games.de/Pokemon-Karten/Pokemon-Sammelkarten/"
+      },
+      {
+        rank: 6,
+        name: "MediaMarkt DE",
+        tag: "Online & Markt",
+        isDirect: () => false,
+        queryUrl: (q) => `https://www.mediamarkt.de/de/search.html?query=${encodeURIComponent('Pokemon ' + cleanShopTerm(q))}`,
+        homeUrl: "https://www.mediamarkt.de/de/search.html?query=Pokemon%20Sammelkarten"
+      },
+      {
+        rank: 7,
+        name: "Müller Drogerie",
+        tag: "Filial-Radar",
+        isDirect: () => false,
+        queryUrl: (q) => `https://www.mueller.de/search/?q=${encodeURIComponent('Pokemon ' + cleanShopTerm(q))}`,
+        homeUrl: "https://www.mueller.de/search/?q=Pokemon+Karten"
+      },
+      {
+        rank: 8,
+        name: "Saturn DE",
+        tag: "Online & Markt",
+        isDirect: () => false,
+        queryUrl: (q) => `https://www.saturn.de/de/search.html?query=${encodeURIComponent('Pokemon ' + cleanShopTerm(q))}`,
+        homeUrl: "https://www.saturn.de/de/search.html?query=Pokemon%20Sammelkarten"
+      },
+      {
+        rank: 9,
+        name: "OTTO DE",
+        tag: "Vorbesteller",
+        isDirect: () => false,
+        queryUrl: (q) => `https://www.otto.de/suche/${encodeURIComponent('pokemon ' + cleanShopTerm(q))}/`,
+        homeUrl: "https://www.otto.de/suche/pokemon%20sammelkarten/"
+      },
+      {
+        rank: 10,
+        name: "Thalia DE",
+        tag: "Oft UVP",
+        isDirect: () => false,
+        queryUrl: (q) => `https://www.thalia.de/suche?sq=${encodeURIComponent('Pokemon ' + cleanShopTerm(q))}`,
+        homeUrl: "https://www.thalia.de/suche?sq=Pokemon+Sammelkarten"
+      },
+      {
+        rank: 11,
+        name: "Kaufland DE",
+        tag: "Marktplatz",
+        isDirect: () => false,
+        queryUrl: (q) => `https://www.kaufland.de/s/?search_value=${encodeURIComponent('Pokemon ' + cleanShopTerm(q))}`,
+        homeUrl: "https://www.kaufland.de/s/?search_value=Pokemon+Karten"
+      },
+      {
+        rank: 12,
+        name: "Rossmann DE",
+        tag: "Selten online",
+        isDirect: () => false,
+        queryUrl: (q) => `https://www.rossmann.de/de/search?text=${encodeURIComponent('Pokemon ' + cleanShopTerm(q))}`,
+        homeUrl: "https://www.rossmann.de/de/search?text=Pokemon"
+      }
+    ];
+
+    const defaultDrops = [
+      {
+        id: "me04-restock",
+        code: "ME04 • DEUTSCH • SPEZIAL-ERWEITERUNG",
+        type: "Spezial-Erweiterung",
+        status: "Restock-Radar",
+        title: "Mega-Entwicklung – Delta-Herrschaft (Restock-Welle DE)",
+        desc: "Die begehrte Herbst-Erweiterung 2026 mit Mega-Rayquaza, Mega-Brutalanda und Mega-Metagross erhält im Dezember 2026 eine frische Nachlieferung bei deutschen Fachhändlern.",
+        isoDate: "2026-12-11",
+        dateLabel: "11. Dezember 2026",
+        uvp: "179,64 €",
+        guidePrice: "ab 169,90 €",
+        uvpStatus: "fair",
+        uvpBadge: "🟢 UVP-Fair",
+        priceAdvice: "UVP-Check: Bis 179,64 € ein fairer Display-Preis (~4,99 € pro Booster).",
+        searchQuery: "Pokemon Mega Entwicklung Display",
+        cardCornerUrl: "https://www.card-corner.de/pokemon-sammelkarten",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Booster-Boxes?language=3"
+      },
+      {
+        id: "val27",
+        code: "VAL27 • DEUTSCH • KOLLEKTION & TIN",
+        type: "Kollektion & Tin",
+        status: "Vorbestellbar",
+        title: "Pokémon Valentinstag Kollektion 2027 (DE)",
+        desc: "Offizielle deutsche Valentinstag-Geschenkbox im aufklappbaren Briefkasten-Design: Enthält 20 Mini-Boosterpacks (je 3 Karten), 2 Valentins-Stickerbögen & liebevolle Artworks mit Pikachu, Pummeluff & Feelinara.",
+        isoDate: "2027-01-15",
+        dateLabel: "15. Januar 2027",
+        uvp: "24,99 €",
+        guidePrice: "ab 24,99 €",
+        uvpStatus: "fair",
+        uvpBadge: "🟢 UVP-Fair",
+        priceAdvice: "UVP-Check: Regulärer Preis liegt bei 24,99 €. Tipp: Bei Card-Corner DE direkt auf der Produktseite in den E-Mail-Alarm eintragen!",
+        searchQuery: "Pokemon Valentinstag Kollektion",
+        cardCornerUrl: "https://www.card-corner.de/Pokemon-Valentinstag-Kollektion-2027-DE",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Box-Sets?language=3"
+      },
+      {
+        id: "pd27",
+        code: "PD27 • DEUTSCH • KOLLEKTION & TIN",
+        type: "Kollektion & Tin",
+        status: "Vorbestellbar",
+        title: "Pokémon Day 2027 Kollektion (DE)",
+        desc: "Offizielle deutsche Jubiläums-Kollektion zum Pokémon Day 2027 mit einer gestempelten Pikachu-Promokarte, einer Sammlermünze und 3 Boosterpacks aktueller Erweiterungen.",
+        isoDate: "2027-01-29",
+        dateLabel: "29. Januar 2027",
+        uvp: "19,99 €",
+        guidePrice: "ab 19,99 €",
+        uvpStatus: "fair",
+        uvpBadge: "🟢 UVP-Fair",
+        priceAdvice: "UVP-Check: Fairer Kauf bis 19,99 € UVP.",
+        searchQuery: "Pokemon Day Kollektion",
+        cardCornerUrl: "https://www.card-corner.de/pokemon-vorbestellung",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Box-Sets?language=3"
+      },
+      {
+        id: "wonderful-waters",
+        code: "WW27 • DEUTSCH • KOLLEKTION & TIN",
+        type: "Kollektion & Tin",
+        status: "Vorbestellbar",
+        title: "Mini-Tin-Box „Wonderful Waters“ (5er Display / Einzel DE)",
+        desc: "Sammelbare Mini-Tins mit Wasser-Pokémon-Artworks (u.a. Schiggy, Plinfa, Memmeon, Quapsel & Aquana): Jede Tin enthält 2 deutsche Boosterpacks, 1 Stickerbogen und 1 Art-Karte.",
+        isoDate: "2027-01-29",
+        dateLabel: "29. Januar 2027",
+        uvp: "10,99 €",
+        guidePrice: "ab 10,99 €",
+        uvpStatus: "fair",
+        uvpBadge: "🟢 UVP-Fair",
+        priceAdvice: "UVP-Check: Fairer Preis liegt bei 10,99 € pro Mini-Tin (54,95 € für das 5er Display).",
+        searchQuery: "Mini Tin Wonderful Waters",
+        cardCornerUrl: "https://www.card-corner.de/pokemon-vorbestellung",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Tins?language=3"
+      },
+      {
+        id: "me05-etb",
+        code: "ME05 • DEUTSCH • TOP-TRAINER-BOX",
+        type: "Top-Trainer-Box",
+        status: "Vorbestellbar",
+        title: "Mega-Entwicklung – Flinke Fäuste Top-Trainer-Box (DE)",
+        desc: "Enthält 9 Boosterpacks der Erweiterung Flinke Fäuste, 1 holografische Vollbild-Promokarte mit Riolu, 65 Kartenhüllen im Mega-Lucario Z-ex Design, 40 Energiekarten, Würfel, Münze, Trennstege & Sammelbox.",
+        isoDate: "2027-02-06",
+        dateLabel: "06. Februar 2027",
+        uvp: "54,99 €",
+        guidePrice: "UVP 54,99 € (Vorverkauf oft ~79,90 €)",
+        uvpStatus: "warn",
+        uvpBadge: "🟠 Vorverkauf über UVP",
+        priceAdvice: "UVP-Check: Regulär 54,99 € (~6,11 €/Booster). Vorverkaufspreise um 79,90 € sind zu teuer – besser auf UVP-Drops bei Card-Corner, Smyths, MediaMarkt oder Thalia warten!",
+        searchQuery: "Flinke Fäuste Top Trainer Box",
+        cardCornerUrl: "https://www.card-corner.de/pokemon-flinke-faeuste",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Elite-Trainer-Boxes?language=3"
+      },
+      {
+        id: "me05-display",
+        code: "ME05 • DEUTSCH • HAUPTSET / DISPLAY",
+        type: "Hauptset / Display",
+        status: "Vorbestellbar",
+        title: "Mega-Entwicklung – Flinke Fäuste Display (36 Booster DE)",
+        desc: "Versiegeltes deutsches Booster-Display der Erweiterung Flinke Fäuste mit 36 Boosterpacks (je 10 Spielkarten) – ideal für Set-Sammler und große Openings.",
+        isoDate: "2027-02-06",
+        dateLabel: "06. Februar 2027",
+        uvp: "179,64 €",
+        guidePrice: "UVP 179,64 € (Vorverkauf ~199,90 €)",
+        uvpStatus: "warn",
+        uvpBadge: "🟠 Vorverkauf über UVP",
+        priceAdvice: "UVP-Check: Regulär 179,64 € (4,99 €/Booster). Bis ca. 185 € noch solide, darüber auf UVP-Angebote warten.",
+        searchQuery: "Flinke Fäuste Display",
+        cardCornerUrl: "https://www.card-corner.de/Pokemon-Flinke-Faeuste-Display",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Booster-Boxes?language=3"
+      },
+      {
+        id: "me05-bundle",
+        code: "ME05 • DEUTSCH • BLISTER & BUNDLE",
+        type: "Blister & Bundle",
+        status: "Vorbestellbar",
+        title: "Mega-Entwicklung – Flinke Fäuste Booster Bundle (6 Booster DE)",
+        desc: "Kompakte Sammelbox mit 6 deutschen Boosterpacks der Erweiterung Flinke Fäuste ohne zusätzliches Spielzubehör.",
+        isoDate: "2027-02-06",
+        dateLabel: "06. Februar 2027",
+        uvp: "29,94 €",
+        guidePrice: "UVP 29,94 € (Vorverkauf ~39,90 €)",
+        uvpStatus: "warn",
+        uvpBadge: "🟠 Vorverkauf über UVP",
+        priceAdvice: "UVP-Check: Regulär 29,94 € (4,99 €/Booster). 39,90 € ist deutlich über UVP – nur bis ~30 € zuschlagen.",
+        searchQuery: "Flinke Fäuste Booster Bundle",
+        cardCornerUrl: "https://www.card-corner.de/pokemon-flinke-faeuste",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Booster-Packs?language=3"
+      },
+      {
+        id: "rayquaza-ptk",
+        code: "PTK27 • DEUTSCH • KOLLEKTION & TIN",
+        type: "Kollektion & Tin",
+        status: "Vorbestellbar",
+        title: "Mega-Rayquaza-ex Premium-Turnier-Kollektion (DE)",
+        desc: "Exklusive Turnier-Kollektion mit 1 geprägten Vollbild-Promokarte Mega-Rayquaza-ex, 3 weiteren Promokarten, Deckbox, 65 Kartenhüllen, Metallmünze und 7 deutschen Boosterpacks.",
+        isoDate: "2027-02-12",
+        dateLabel: "12. Februar 2027",
+        uvp: "44,99 €",
+        guidePrice: "UVP 44,99 € (Vorverkauf ~74,99 €)",
+        uvpStatus: "warn",
+        uvpBadge: "🟠 Vorverkauf über UVP",
+        priceAdvice: "UVP-Check: Regulär 44,99 €. Vorverkaufsangebote um 74,99 € liegen 30 € darüber – auf UVP-Händler warten.",
+        searchQuery: "Mega Rayquaza ex Premium Turnier Kollektion",
+        cardCornerUrl: "https://www.card-corner.de/pokemon-vorbestellung",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Box-Sets?language=3"
+      },
+      {
+        id: "heroic-charge-tins",
+        code: "HC27 • DEUTSCH • KOLLEKTION & TIN",
+        type: "Kollektion & Tin",
+        status: "Angekündigt",
+        title: "Heroic Charge Tin-Boxen (Mega-Rayquaza, Pikachu & Evoli DE)",
+        desc: "Drei neue Sammler-Tins mit den Promokarten Mega-Rayquaza-ex, Pikachu-ex oder Evoli-ex sowie jeweils 4 deutschen Boosterpacks und einer Code-Karte.",
+        isoDate: "2027-02-12",
+        dateLabel: "12. Februar 2027",
+        uvp: "24,99 €",
+        guidePrice: "ab 24,99 €",
+        uvpStatus: "fair",
+        uvpBadge: "🟢 UVP-Fair",
+        priceAdvice: "UVP-Check: Regulär 24,99 € pro Tin (ca. 6,25 € pro Booster inkl. Promo & Metall-Tin).",
+        searchQuery: "Pokemon Heroic Charge Tin",
+        cardCornerUrl: "https://www.card-corner.de/pokemon-vorbestellung",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Tins?language=3"
+      },
+      {
+        id: "spring27-tin",
+        code: "SP27 • DEUTSCH • KOLLEKTION & TIN",
+        type: "Kollektion & Tin",
+        status: "Angekündigt",
+        title: "Frühlings-Stapel-Tins 2027 (3er Set DE)",
+        desc: "Drei neue stapelbare Metall-Tins mit jeweils 3 deutschen Boosterpacks und einem Stickerbogen – perfekt zur Aufbewahrung von Karten und Würfeln.",
+        isoDate: "2027-03-19",
+        dateLabel: "19. März 2027",
+        uvp: "16,99 €",
+        guidePrice: "ab 16,49 €",
+        uvpStatus: "fair",
+        uvpBadge: "🟢 UVP-Fair",
+        priceAdvice: "UVP-Check: Fairer Preis liegt bei 16,99 € pro Stapel-Tin.",
+        searchQuery: "Pokemon Stapel Tin",
+        cardCornerUrl: "https://www.card-corner.de/pokemon-vorbestellung",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Tins?language=3"
+      }
+    ];
+
+    const gearItems = [
+      {
+        id: "gear-sleeves",
+        category: "Karten-Schutz",
+        badge: "Basis-Schutz",
+        title: "Penny Sleeves / Klarsicht-Kartenhüllen (100er Pack)",
+        desc: "Säure- und PVC-freie weiche Schutzhüllen (z. B. Ultra PRO oder Dragon Shield Clear). Jede wertvolle Holo-, EX- oder Full-Art-Karte sollte sofort nach dem Ziehen zuerst in einen Sleeve.",
+        price: "2,99 € – 4,99 €",
+        tip: "Tipp: Nie Karten ohne Penny Sleeve direkt in einen Toploader schieben, sonst verkratzt die Oberfläche!",
+        amazonUrl: "https://www.amazon.de/s?k=Ultra+Pro+Penny+Sleeves+Pokemon",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Sleeves"
+      },
+      {
+        id: "gear-toploader",
+        category: "Karten-Schutz",
+        badge: "Hit- & Versand-Schutz",
+        title: "Toploader 35pt + Sleeves Kombi-Set (25–100 Stück)",
+        desc: "Stabile Hartplastik-Hüllen für teure Einzelkarten, Chase-Cards und sicheren Versand. Schützt zuverlässig vor Knicken und Druckstellen.",
+        price: "6,99 € – 12,99 €",
+        tip: "Tipp: Standard-Pokémon-Karten passen perfekt in 35pt Toploader.",
+        amazonUrl: "https://www.amazon.de/s?k=Toploader+35pt+Pokemon+Karten",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Toploaders"
+      },
+      {
+        id: "gear-etb-case",
+        category: "Boxen & Cases",
+        badge: "Sealed-Sammler",
+        title: "Acryl- & Kunststoff-Schutzbox für Top-Trainer-Boxen (ETB Case)",
+        desc: "Passgenaue Schutzhülle (dickes Acryl mit Magnetdeckel oder klappbares PET-Kunststoff-Case) mit UV-Schutz gegen Ausbleichen und Schutz vor Folienrissen.",
+        price: "9,99 € (PET) – 24,99 € (Acryl)",
+        tip: "Tipp: Fürs Regal & Ausstellen lohnt sich Acryl mit Magnetdeckel; zum reinen Lagern reichen günstige PET-Cases.",
+        amazonUrl: "https://www.amazon.de/s?k=Pokemon+ETB+Acryl+Case+Schutzbox",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Accessories"
+      },
+      {
+        id: "gear-display-case",
+        category: "Boxen & Cases",
+        badge: "Sealed-Sammler",
+        title: "Schutzbox für Booster-Displays (36er Display Case)",
+        desc: "Maßgefertigte Kunststoff- oder Acryl-Box für versiegelte 36er Pokémon Booster-Displays. Hält Ecken scharf und schützt das dünne Wizards/Pokémon-Shrinkwrap.",
+        price: "11,99 € – 27,99 €",
+        tip: "Tipp: Beim Kauf auf die Maße für Standard-36er Displays (ca. 13,8 × 7,8 × 12,5 cm) achten.",
+        amazonUrl: "https://www.amazon.de/s?k=Pokemon+Booster+Display+Acryl+Case",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Accessories"
+      },
+      {
+        id: "gear-binder",
+        category: "Ordner & Pflege",
+        badge: "Set-Sammler",
+        title: "9-Pocket / 12-Pocket Zip-Binder (Side-Loading, ohne Ringe)",
+        desc: "Hochwertiger Sammelordner mit Reißverschluss und seitlichem Einschub (z. B. Vault X). Verhindert das Herausfallen von Karten und schützt vor Staub.",
+        price: "21,99 € – 32,99 €",
+        tip: "Wichtig: Immer Ordner ohne Metallringe wählen, damit die inneren Karten nicht eingedrückt werden.",
+        amazonUrl: "https://www.amazon.de/s?k=Vault+X+9+Pocket+Zip+Binder+Pokemon",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Albums"
+      },
+      {
+        id: "gear-cleaning",
+        category: "Ordner & Pflege",
+        badge: "Karten-Pflege",
+        title: "Karten-Reinigungsset & Mikrofaser-Pflege (Grading-Vorbereitung)",
+        desc: "Feine Mikrofasertücher, weiche Entstaubungspinsel und schonende Oberflächen-Pflege, um Fingerabdrücke oder Staub vor dem Einsleeven oder Grading zu entfernen.",
+        price: "9,99 € – 16,99 €",
+        tip: "Achtung: Niemals feuchte Tücher oder Glasreiniger an den Kartenrändern benutzen – immer trocken oder minimal auf dem Tuch arbeiten.",
+        amazonUrl: "https://www.amazon.de/s?k=Trading+Card+Cleaning+Kit+Mikrofaser",
+        cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Accessories"
+      }
+    ];
+
+    let customDrops = JSON.parse(localStorage.getItem('vensum_custom_drops') || '[]');
+    let favorites = JSON.parse(localStorage.getItem('vensum_favorites') || '[]');
+    let retailerSort = 'pop';
+    let currentStatusTab = 'ALL';
+    let showOnlyFavs = false;
+    let hideReleased = false;
+    let currentGearCat = 'ALL';
+
+    // Kalender-Status (Start: Januar 2027)
+    let calYear = 2027;
+    let calMonth = 0;
+    let selectedCalDate = null;
+
+    // Besucher- & Klick-Zähler
+    let stats = JSON.parse(localStorage.getItem('vensum_stats') || '{"views": 0, "clicks": 0}');
+    stats.views += 1;
+    localStorage.setItem('vensum_stats', JSON.stringify(stats));
+
+    function updateStatsUI() {
+      document.getElementById('footerViews').textContent = stats.views;
+      document.getElementById('footerClicks').textContent = stats.clicks;
+      document.getElementById('statViews').textContent = stats.views;
+      document.getElementById('statClicks').textContent = stats.clicks;
+      document.getElementById('statFavs').textContent = favorites.length;
+    }
+
+    function trackShopClick() {
+      stats.clicks += 1;
+      localStorage.setItem('vensum_stats', JSON.stringify(stats));
+      updateStatsUI();
+    }
+
+    function getAllDrops() {
+      return [...defaultDrops, ...customDrops];
+    }
+
+    function getTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('shareToast');
+      document.getElementById('shareToastText').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // KLICK AUF VENSUM-LOGO -> ZURÜCK ZUR GRUNDSTARTSEITE
+    // =========================================================================
+    function resetToHome() {
+      // Offene Modals schließen
+      hideModalDomOnly();
+
+      // Suche & Filter auf Ausgangszustand zurücksetzen
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
+      document.getElementById('typeFilter').value = 'ALL';
+      document.getElementById('dateSort').value = 'ASC';
+
+      currentStatusTab = 'ALL';
+      document.querySelectorAll('.status-tab').forEach((el, i) => {
+        el.className = i === 0
+          ? 'status-tab active px-4 py-2 rounded-full text-xs font-extrabold btn-berry-copper text-white whitespace-nowrap'
+          : 'status-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap hover:border-orange-400/40';
+      });
+
+      if (showOnlyFavs) {
+        showOnlyFavs = false;
+        const favBtn = document.getElementById('favFilterBtn');
+        favBtn.classList.remove('bg-amber-500/35', 'border-amber-300');
+      }
+
+      if (hideReleased) {
+        hideReleased = false;
+        document.getElementById('hideReleasedBtn').className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#160f1c] border border-white/10 text-xs font-bold text-purple-200/80 hover:border-orange-400/40 transition';
+        document.getElementById('hideReleasedDot').className = 'w-2 h-2 rounded-full bg-purple-400/50';
+      }
+
+      switchMainView('radar');
+      renderDrops();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // HANDY-ZURÜCK-TASTE FÜR POPUP-FENSTER (MODALS)
+    // =========================================================================
+    let activeModalOpen = false;
+
+    function registerModalHistory() {
+      if (!activeModalOpen) {
+        activeModalOpen = true;
+        try {
+          history.pushState({ vensumModal: true }, '', window.location.href);
+        } catch (e) {}
+      }
+    }
+
+    function hideModalDomOnly() {
+      ['detailModal', 'addModal', 'statsModal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+      activeModalOpen = false;
+    }
+
+    function closeAllModals() {
+      const wasOpen = activeModalOpen;
+      hideModalDomOnly();
+      if (wasOpen && history.state && history.state.vensumModal) {
+        try {
+          history.back();
+        } catch (e) {}
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      if (activeModalOpen) {
+        hideModalDomOnly();
+      }
+    });
+
+    function shareSite() {
+      const appUrl = window.location.href;
+      const shareText = `🔥 VensuM. release.drop — Pokémon TCG DE Radar\nAlle deutschen Releases, UVP-Checks & Händler auf einen Blick:\n${appUrl}`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: 'VensuM. release.drop',
+          text: shareText,
+          url: appUrl
+        }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(appUrl).then(() => {
+          showToast('Webseiten-Link kopiert!');
+        }).catch(() => {});
+      }
+    }
+
+    function shareDrop(id) {
+      const drop = getAllDrops().find(d => d.id === id);
+      if (!drop) return;
+      const appUrl = window.location.href;
+      const shareText = `🔥 Pokémon TCG DE Release-Check:
+${drop.title}
+📅 Release: ${drop.dateLabel}
+💶 UVP: ${drop.uvp} (${drop.uvpBadge || 'UVP-Check'})
+👉 Mehr im VensuM. release.drop Radar: ${appUrl}`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: drop.title,
+          text: shareText,
+          url: appUrl
+        }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText).then(() => {
+          showToast('Set-Info für WhatsApp/Telegram kopiert!');
+        }).catch(() => {
+          showToast('Set bereit zum Teilen!');
+        });
+      } else {
+        showToast('Set bereit zum Teilen!');
+      }
+    }
+
+    function toggleHideReleased() {
+      hideReleased = !hideReleased;
+      const btn = document.getElementById('hideReleasedBtn');
+      const dot = document.getElementById('hideReleasedDot');
+      if (hideReleased) {
+        btn.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/45 text-xs font-extrabold text-emerald-200 transition';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      } else {
+        btn.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#160f1c] border border-white/10 text-xs font-bold text-purple-200/80 hover:border-orange-400/40 transition';
+        dot.className = 'w-2 h-2 rounded-full bg-purple-400/50';
+      }
+      renderDrops();
+    }
+
+    function switchMainView(viewName) {
+      ['radar', 'calendar', 'gear'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+        const btn = document.getElementById(`nav-${v}`);
+        btn.className = v === viewName
+          ? 'py-2 px-2 rounded-xl text-xs font-extrabold btn-berry-copper text-white transition flex items-center justify-center gap-1.5'
+          : 'py-2 px-2 rounded-xl text-xs font-bold text-purple-200/75 hover:text-white transition flex items-center justify-center gap-1.5';
+      });
+      if (viewName === 'calendar') renderCalendar();
+      if (viewName === 'gear') renderGear();
+    }
+
+    function updateCountdown() {
+      const target = new Date('2027-01-15T09:00:00+01:00').getTime();
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cd-days').textContent = Math.floor(diff / 86400000);
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    function setRetailerSort(mode) {
+      retailerSort = mode;
+      document.getElementById('sortPopBtn').className = mode === 'pop'
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#8e2458] text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold text-purple-300/70 hover:text-white transition';
+      document.getElementById('sortAlphaBtn').className = mode === 'alpha'
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#8e2458] text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold text-purple-300/70 hover:text-white transition';
+      renderRetailers();
+    }
+
+    function renderRetailers() {
+      const sorted = [...retailers].sort((a, b) =>
+        retailerSort === 'pop' ? a.rank - b.rank : a.name.localeCompare(b.name)
+      );
+      document.getElementById('retailerGrid').innerHTML = sorted.map(r => `
+        <a href="${r.homeUrl}" target="_blank" rel="noopener" onclick="trackShopClick()" class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#100a15] border border-white/10 hover:border-orange-400/50 transition group">
+          <span class="text-xs font-bold text-purple-100 truncate">
+            <span class="text-orange-400 mr-1">#${r.rank}</span>${r.name}
+          </span>
+          <span class="text-purple-400 group-hover:text-orange-300 text-xs ml-1">↗</span>
+        </a>
+      `).join('');
+    }
+
+    function toggleFavorite(id) {
+      favorites = favorites.includes(id)
+        ? favorites.filter(item => item !== id)
+        : [...favorites, id];
+      localStorage.setItem('vensum_favorites', JSON.stringify(favorites));
+      document.getElementById('favCount').textContent = favorites.length;
+      updateStatsUI();
+      renderDrops();
+    }
+
+    function toggleFavFilter() {
+      showOnlyFavs = !showOnlyFavs;
+      const btn = document.getElementById('favFilterBtn');
+      btn.classList.toggle('bg-amber-500/35', showOnlyFavs);
+      btn.classList.toggle('border-amber-300', showOnlyFavs);
+      switchMainView('radar');
+      renderDrops();
+    }
+
+    function setStatusTab(status, btn) {
+      currentStatusTab = status;
+      document.querySelectorAll('.status-tab').forEach(el => {
+        el.className = 'status-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap hover:border-orange-400/40';
+      });
+      btn.className = 'status-tab active px-4 py-2 rounded-full text-xs font-extrabold btn-berry-copper text-white whitespace-nowrap';
+      renderDrops();
+    }
+
+    function updateTabCounts() {
+      const all = getAllDrops();
+      document.getElementById('count-all').textContent = all.length;
+      document.getElementById('count-announced').textContent = all.filter(d => d.status === 'Angekündigt').length;
+      document.getElementById('count-preorder').textContent = all.filter(d => d.status === 'Vorbestellbar').length;
+      document.getElementById('count-restock').textContent = all.filter(d => d.status === 'Restock-Radar').length;
+    }
+
+    function getStatusBadgeStyle(status) {
+      if (status === 'Restock-Radar') return 'bg-amber-500/15 text-amber-300 border border-amber-400/30';
+      if (status === 'Angekündigt') return 'bg-purple-500/20 text-purple-200 border border-purple-400/30';
+      return 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
+    }
+
+    function getCardBarClass(status) {
+      if (status === 'Restock-Radar') return 'card-bar-restock';
+      if (status === 'Angekündigt') return 'card-bar-announced';
+      return 'card-bar-preorder';
+    }
+
+    function getUvpBadgeHtml(drop) {
+      const isWarn = drop.uvpStatus === 'warn';
+      const label = drop.uvpBadge || '🟢 UVP-Fair';
+      const style = isWarn
+        ? 'bg-orange-500/15 text-orange-300 border border-orange-400/35'
+        : 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-extrabold ${style}">${label}</span>`;
+    }
+
+    function renderDropCard(drop, idx) {
+      const isFav = favorites.includes(drop.id);
+      const isReleased = drop.isoDate < getTodayIso();
+      return `
+        <article style="animation-delay: ${idx * 35}ms;" class="glass-card ${getCardBarClass(drop.status)} drop-card-anim rounded-3xl p-5 hover:border-orange-400/45">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${getStatusBadgeStyle(drop.status)}">
+                <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                ${drop.status}
+              </span>
+              ${isReleased ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-purple-200/70">Erschienen</span>' : ''}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="shareDrop('${drop.id}')" title="Set teilen" aria-label="Set teilen" class="w-9 h-9 rounded-full bg-white/5 hover:bg-orange-500/20 flex items-center justify-center text-sm text-purple-200/80 hover:text-orange-200 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>
+              </button>
+              <button onclick="toggleFavorite('${drop.id}')" title="Auf Merkliste" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-lg transition ${isFav ? 'text-amber-400' : 'text-purple-300/40'}">
+                ★
+              </button>
+            </div>
+          </div>
+
+          <div class="text-[11px] font-extrabold tracking-wide text-orange-300/90 mb-1">
+            ${drop.code}
+          </div>
+          <h2 class="text-lg font-black text-white leading-snug mb-2">
+            ${drop.title}
+          </h2>
+          <p class="text-xs sm:text-sm text-purple-200/75 leading-relaxed mb-4">
+            ${drop.desc}
+          </p>
+
+          <div class="pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-purple-300/60">DE-RELEASE</div>
+              <div class="text-sm font-extrabold text-white">${drop.dateLabel}</div>
+            </div>
+
+            <div class="flex items-center gap-2.5 ml-auto">
+              <div class="text-right">
+                <div class="flex items-center justify-end gap-1.5 mb-0.5">
+                  ${getUvpBadgeHtml(drop)}
+                </div>
+                <div class="text-base font-black text-orange-300">${drop.uvp}</div>
+              </div>
+              <button onclick="openDetailModal('${drop.id}')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-orange-500/25 border border-white/10 hover:border-orange-400/40 text-xs font-bold text-white transition">
+                Händler ↗
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDrops() {
+      updateTabCounts();
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const selectedType = document.getElementById('typeFilter').value;
+      const sortOrder = document.getElementById('dateSort').value;
+      const todayIso = getTodayIso();
+
+      let filtered = getAllDrops().filter(drop => {
+        if (hideReleased && drop.isoDate < todayIso) return false;
+        if (showOnlyFavs && !favorites.includes(drop.id)) return false;
+        if (currentStatusTab !== 'ALL' && drop.status !== currentStatusTab) return false;
+        if (selectedType !== 'ALL' && drop.type !== selectedType) return false;
+        if (query) {
+          const hay = `${drop.title} ${drop.desc} ${drop.code} ${drop.type}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => sortOrder === 'ASC'
+        ? a.isoDate.localeCompare(b.isoDate)
+        : b.isoDate.localeCompare(a.isoDate)
+      );
+
+      document.getElementById('visibleDropCounter').textContent = `${filtered.length} angezeigt`;
+
+      const container = document.getElementById('dropList');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="glass-card rounded-3xl p-8 text-center">
+            <p class="text-sm font-bold text-purple-200/70">Keine Releases für diesen Filter gefunden.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((drop, idx) => renderDropCard(drop, idx)).join('');
+    }
+
+    /* KALENDER-LOGIK */
+    function changeCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth > 11) { calMonth = 0; calYear += 1; }
+      if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+      selectedCalDate = null;
+      renderCalendar();
+    }
+
+    function resetCalMonth() {
+      calYear = 2027;
+      calMonth = 0;
+      selectedCalDate = null;
+      renderCalendar();
+    }
+
+    function selectCalDay(isoStr) {
+      selectedCalDate = selectedCalDate === isoStr ? null : isoStr;
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const monthNames = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+      document.getElementById('calMonthTitle').textContent = `${monthNames[calMonth]} ${calYear}`;
+
+      const typeF = document.getElementById('calTypeFilter').value;
+      const statusF = document.getElementById('calStatusFilter').value;
+      const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+
+      const monthDrops = getAllDrops().filter(d => {
+        if (!d.isoDate.startsWith(monthPrefix)) return false;
+        if (typeF !== 'ALL' && d.type !== typeF) return false;
+        if (statusF !== 'ALL' && d.status !== statusF) return false;
+        return true;
+      });
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const startOffset = (firstDay === 0 ? 6 : firstDay - 1);
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+      let cells = '';
+      for (let i = 0; i < startOffset; i++) {
+        cells += `<div class="h-12 rounded-xl bg-black/20"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const isoStr = `${monthPrefix}-${String(day).padStart(2, '0')}`;
+        const dayDrops = monthDrops.filter(d => d.isoDate === isoStr);
+        const hasDrops = dayDrops.length > 0;
+        const isSelected = selectedCalDate === isoStr;
+
+        let dotHtml = '';
+        if (hasDrops) {
+          dotHtml = `<div class="flex items-center justify-center gap-0.5 mt-1">` + dayDrops.slice(0, 3).map(d => {
+            const c = d.status === 'Restock-Radar' ? 'bg-amber-400' : (d.status === 'Angekündigt' ? 'bg-purple-400' : 'bg-emerald-400');
+            return `<span class="w-1.5 h-1.5 rounded-full ${c}"></span>`;
+          }).join('') + `</div>`;
+        }
+
+        cells += `
+          <button onclick="selectCalDay('${isoStr}')" class="h-12 rounded-xl border text-center flex flex-col items-center justify-center transition ${
+            isSelected
+              ? 'bg-[#8e2458] border-orange-300 text-white font-black'
+              : hasDrops
+                ? 'bg-orange-500/15 border-orange-400/45 text-white font-extrabold hover:border-orange-300'
+                : 'bg-[#110b17] border-white/5 text-purple-200/60 font-semibold hover:border-white/20'
+          }">
+            <span class="text-xs leading-none">${day}</span>
+            ${dotHtml}
+          </button>
+        `;
+      }
+      document.getElementById('calGrid').innerHTML = cells;
+
+      const listDrops = selectedCalDate
+        ? monthDrops.filter(d => d.isoDate === selectedCalDate)
+        : monthDrops;
+
+      document.getElementById('calListHeading').textContent = selectedCalDate
+        ? `Releases am ${selectedCalDate.split('-').reverse().join('.')} (${listDrops.length})`
+        : `Releases im ${monthNames[calMonth]} ${calYear} (${listDrops.length})`;
+
+      const listEl = document.getElementById('calMonthDrops');
+      if (listDrops.length === 0) {
+        listEl.innerHTML = `
+          <div class="glass-card rounded-3xl p-6 text-center">
+            <p class="text-xs font-bold text-purple-200/65">Keine eingetragenen Drops für diesen Zeitraum.</p>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = listDrops.map((d, idx) => renderDropCard(d, idx)).join('');
+      }
+    }
+
+    /* ZUBEHÖR & SCHUTZ LOGIK */
+    function setGearFilter(cat, btn) {
+      currentGearCat = cat;
+      document.querySelectorAll('.gear-tab').forEach(el => {
+        el.className = 'gear-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap';
+      });
+      btn.className = 'gear-tab px-4 py-2 rounded-full text-xs font-extrabold btn-berry-copper text-white whitespace-nowrap';
+      renderGear();
+    }
+
+    function renderGear() {
+      const items = currentGearCat === 'ALL'
+        ? gearItems
+        : gearItems.filter(g => g.category === currentGearCat);
+
+      document.getElementById('gearList').innerHTML = items.map((g, idx) => `
+        <article style="animation-delay: ${idx * 35}ms;" class="glass-card drop-card-anim rounded-3xl p-5">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-orange-500/15 text-orange-300 border border-orange-400/30">
+              ${g.category} • ${g.badge}
+            </span>
+            <span class="text-xs font-black text-emerald-300">${g.price}</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-black text-white mb-1.5">${g.title}</h3>
+          <p class="text-xs sm:text-sm text-purple-200/75 leading-relaxed mb-3">${g.desc}</p>
+          <div class="px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-[11px] text-purple-200/85 mb-4">
+            💡 ${g.tip}
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="${g.amazonUrl}" target="_blank" rel="noopener" onclick="trackShopClick()" class="py-2.5 px-3 rounded-xl btn-berry-copper text-center text-xs font-extrabold text-white">
+              Amazon DE prüfen ↗
+            </a>
+            <a href="${g.cardmarketUrl}" target="_blank" rel="noopener" onclick="trackShopClick()" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-center text-xs font-bold text-purple-100">
+              Cardmarket DE ↗
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function selectQrShop(url, shopName) {
+      document.getElementById('modalQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(url)}`;
+      document.getElementById('modalQrDirectBtn').href = url;
+      document.getElementById('modalQrLabel').textContent = `QR-Code aktiv für ${shopName} – einfach mit der Handy-Kamera scannen oder direkt öffnen.`;
+    }
+
+    function openDetailModal(id) {
+      const drop = getAllDrops().find(d => d.id === id);
+      if (!drop) return;
+
+      document.getElementById('modalBadge').textContent = `• ${drop.status}`;
+      document.getElementById('modalShareBtn').onclick = () => shareDrop(drop.id);
+      document.getElementById('modalCode').textContent = drop.code;
+      document.getElementById('modalTitle').textContent = drop.title;
+      document.getElementById('modalDesc').textContent = drop.desc;
+      document.getElementById('modalPriceAdvice').textContent = drop.priceAdvice || `UVP-Check: Regulärer Preis liegt bei ${drop.uvp}.`;
+      document.getElementById('modalDate').textContent = drop.dateLabel;
+      document.getElementById('modalUvp').textContent = `${drop.uvp} (${drop.guidePrice || drop.uvp})`;
+
+      const q = drop.searchQuery || drop.title;
+      const topUrl = retailers[0].queryUrl(q, drop);
+      selectQrShop(topUrl, retailers[0].name);
+
+      document.getElementById('modalRetailerLinks').innerHTML = retailers.map(r => {
+        const shopUrl = r.queryUrl(q, drop);
+        const directFlag = r.isDirect && r.isDirect(drop);
+        const linkBadge = directFlag
+          ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/35 text-[9px] font-extrabold text-emerald-300">Direkt-Link</span>'
+          : '<span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/15 text-[9px] font-bold text-purple-200/65">Shop-Suche</span>';
+
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-black/50 border border-white/10 hover:border-orange-400/40 transition">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-bold text-purple-100 truncate">
+                  <span class="text-orange-400 mr-1">#${r.rank}</span>${r.name}
+                </span>
+                ${linkBadge}
+              </div>
+              <div class="text-[10px] text-purple-300/65 mt-0.5">
+                <span class="text-emerald-300 font-semibold">${r.tag}</span> • Richtpreis: <span class="text-orange-200 font-bold">${drop.guidePrice || drop.uvp}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="selectQrShop('${shopUrl.replace(/'/g, "\'")}', '${r.name}')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-purple-100">
+                QR
+              </button>
+              <a href="${shopUrl}" target="_blank" rel="noopener" onclick="trackShopClick()" class="px-2.5 py-1 rounded-lg bg-orange-500/20 hover:bg-orange-500/35 border border-orange-400/30 text-[10px] font-extrabold text-orange-200">
+                Zum Shop ↗
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      registerModalHistory();
+    }
+
+    function openAddModal() {
+      const modal = document.getElementById('addModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      registerModalHistory();
+    }
+
+    function openStatsModal() {
+      updateStatsUI();
+      const modal = document.getElementById('statsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      registerModalHistory();
+    }
+
+    function saveCustomDrop(e) {
+      e.preventDefault();
+      const title = document.getElementById('newTitle').value.trim();
+      const type = document.getElementById('newType').value;
+      const status = document.getElementById('newStatus').value;
+      const isoDate = document.getElementById('newDate').value;
+      const uvp = document.getElementById('newUvp').value.trim();
+      const desc = document.getElementById('newDesc').value.trim() || 'Eigener Eintrag im VensuM. release.drop Radar.';
+
+      const dateObj = new Date(isoDate + 'T12:00:00');
+      const dateLabel = dateObj.toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
+      const formattedUvp = uvp.includes('€') ? uvp : `${uvp} €`;
+
+      customDrops.push({
+        id: 'custom-' + Date.now(),
+        code: `CUSTOM • DEUTSCH • ${type.toUpperCase()}`,
+        type,
+        status,
+        title,
+        desc,
+        isoDate,
+        dateLabel,
+        uvp: formattedUvp,
+        guidePrice: `ab ${formattedUvp}`,
+        uvpStatus: 'fair',
+        uvpBadge: '🟢 UVP-Fair',
+        priceAdvice: `UVP-Check: Regulärer Preis liegt bei ${formattedUvp}.`,
+        searchQuery: title
+      });
+
+      localStorage.setItem('vensum_custom_drops', JSON.stringify(customDrops));
+      e.target.reset();
+      closeAllModals();
+      renderDrops();
+      renderCalendar();
+    }
+
+    document.getElementById('favCount').textContent = favorites.length;
+    updateStatsUI();
+    renderRetailers();
+    renderDrops();
+  </script>
+</body>
+</html>
