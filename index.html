@@ -12,14 +12,33 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-void: #0b070e;
-      --bg-surface: #140d19;
-      --bg-elevated: #1e1426;
+      --bg-void: #0d0f12;
+      --bg-surface: #151820;
+      --bg-elevated: #1c202a;
+      --bg-input: #12151c;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
       --berry-primary: #8e2458;
-      --berry-glow: #b83374;
       --copper-primary: #d97742;
-      --copper-light: #f29d6d;
-      --border-glow: rgba(217, 119, 66, 0.25);
+      --copper-soft: #e69262;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+    }
+
+    html.light {
+      --bg-void: #f3f4f6;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f9fafb;
+      --bg-input: #ffffff;
+      --border-subtle: rgba(17, 24, 39, 0.09);
+      --border-strong: rgba(17, 24, 39, 0.16);
+      --berry-primary: #8e2458;
+      --copper-primary: #c8642d;
+      --copper-soft: #b8541e;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --text-dim: #6b7280;
     }
 
     * {
@@ -29,11 +48,9 @@
 
     body {
       background-color: var(--bg-void);
-      background-image: 
-        radial-gradient(circle at 15% 0%, rgba(142, 36, 88, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(217, 119, 66, 0.14) 0%, transparent 40%);
-      color: #f6f1f8;
+      color: var(--text-main);
       min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     /* 3D V-Logo Emblem */
@@ -41,89 +58,70 @@
       perspective: 700px;
     }
     @keyframes floatLogo {
-      0%, 100% { transform: rotateY(-10deg) rotateX(6deg) translateY(0px); }
-      50% { transform: rotateY(10deg) rotateX(-4deg) translateY(-1.5px); }
+      0%, 100% { transform: rotateY(-8deg) rotateX(4deg) translateY(0px); }
+      50% { transform: rotateY(8deg) rotateX(-3deg) translateY(-1px); }
     }
     .logo-3d-box {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 9999px;
-      background: radial-gradient(circle at 35% 25%, #19141d 0%, #09080c 80%, #050407 100%);
-      border: 1.5px solid rgba(201, 122, 66, 0.45);
-      box-shadow: 
-        0 8px 20px -4px rgba(0, 0, 0, 0.85),
-        inset 0 1px 1.5px rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at 35% 25%, #1c1f26 0%, #0d0f12 85%);
+      border: 1.5px solid rgba(217, 119, 66, 0.45);
+      box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
       transform-style: preserve-3d;
-      animation: floatLogo 5.5s ease-in-out infinite;
+      animation: floatLogo 6s ease-in-out infinite;
       transition: transform 0.3s ease;
     }
     .brand-home-btn:hover .logo-3d-box {
       animation-play-state: paused;
-      transform: rotateY(0deg) rotateX(0deg) scale(1.06);
+      transform: rotateY(0deg) rotateX(0deg) scale(1.05);
     }
     .brand-home-btn:active {
       transform: scale(0.98);
     }
     .logo-v-svg {
-      transform: translateZ(8px);
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+      transform: translateZ(6px);
     }
 
     @keyframes cardFadeUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .glass-card {
+    /* Ruhige, augenfreundliche Karten ohne glühende Neon-Ränder */
+    .clean-card {
       position: relative;
-      overflow: hidden;
-      background: linear-gradient(160deg, rgba(28, 18, 36, 0.92), rgba(18, 11, 24, 0.96));
-      border: 1px solid var(--border-glow);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
     }
-
-    /* Ruhige, edle Berry-Copper-Akzentlinien statt bunter Regenbogen-Laufbalken */
-    .glass-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #8e2458 0%, #d97742 100%);
-      opacity: 0.88;
-    }
-
-    .card-bar-restock::before {
-      background: linear-gradient(90deg, #d97742 0%, #f59e0b 100%);
-    }
-
-    .card-bar-preorder::before {
-      background: linear-gradient(90deg, #8e2458 0%, #d97742 100%);
-    }
-
-    .card-bar-announced::before {
-      background: linear-gradient(90deg, #6b1d45 0%, #b83374 100%);
+    html.light .clean-card {
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
     }
 
     .drop-card-anim {
-      animation: cardFadeUp 0.35s ease both;
+      animation: cardFadeUp 0.3s ease both;
     }
     .drop-card-anim:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 36px rgba(142, 36, 88, 0.28);
+      border-color: rgba(217, 119, 66, 0.42);
     }
 
+    /* Hero-Banner: Ruhig & edel abgesetzt, ohne aufdringlich zu leuchten */
     .hero-spotlight {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(145deg, #24132e 0%, #150c1c 65%, #23141c 100%);
-      border: 1px solid rgba(217, 119, 66, 0.45);
-      box-shadow: 0 16px 40px -8px rgba(142, 36, 88, 0.35);
+      background: linear-gradient(155deg, #1b1f29 0%, #14171f 100%);
+      border: 1.5px solid rgba(217, 119, 66, 0.45);
+      box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+    }
+    html.light .hero-spotlight {
+      background: linear-gradient(155deg, #ffffff 0%, #fdf8f5 100%);
+      border: 1.5px solid rgba(200, 100, 45, 0.42);
+      box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
     }
 
     .hero-spotlight::before {
@@ -132,23 +130,94 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 3.5px;
-      background: linear-gradient(90deg, #8e2458 0%, #d97742 55%, #f29d6d 100%);
+      height: 3px;
+      background: linear-gradient(90deg, #8e2458 0%, #d97742 100%);
     }
 
-    .copper-gradient-text {
-      background: linear-gradient(90deg, #f5a678, #d97742);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    /* Bereichstrennung */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 0.25rem;
+    }
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-subtle);
+    }
+
+    .copper-accent-text {
+      color: var(--copper-soft);
     }
 
     .btn-berry-copper {
-      background: linear-gradient(135deg, #8e2458, #d97742);
-      box-shadow: 0 4px 15px rgba(217, 119, 66, 0.3);
+      background: linear-gradient(135deg, #8e2458, #c96836);
+      color: #ffffff !important;
+      box-shadow: 0 3px 12px rgba(142, 36, 88, 0.25);
       transition: all 0.2s ease;
     }
     .btn-berry-copper:active {
       transform: scale(0.97);
+    }
+
+    /* Light-Mode Anpassungen für bestehende Utility-Klassen */
+    html.light header {
+      background-color: rgba(243, 244, 246, 0.92) !important;
+      border-bottom-color: rgba(17, 24, 39, 0.1) !important;
+    }
+    html.light .text-white {
+      color: #111827 !important;
+    }
+    html.light .btn-berry-copper.text-white,
+    html.light .btn-berry-copper .text-white,
+    html.light .bg-\[\#8e2458\].text-white {
+      color: #ffffff !important;
+    }
+    html.light .text-gray-200,
+    html.light .text-gray-300 {
+      color: #374151 !important;
+    }
+    html.light .text-gray-400 {
+      color: #6b7280 !important;
+    }
+    html.light .surface-pill {
+      background-color: #ffffff !important;
+      border-color: rgba(17, 24, 39, 0.12) !important;
+      color: #1f2937 !important;
+    }
+    html.light .surface-subbox {
+      background-color: #f3f4f6 !important;
+      border-color: rgba(17, 24, 39, 0.08) !important;
+    }
+    html.light .border-white\/10,
+    html.light .border-white\/15,
+    html.light .border-white\/5 {
+      border-color: rgba(17, 24, 39, 0.1) !important;
+    }
+    html.light .bg-white\/5,
+    html.light .bg-white\/10 {
+      background-color: rgba(17, 24, 39, 0.05) !important;
+    }
+    html.light .bg-black\/40,
+    html.light .bg-black\/45,
+    html.light .bg-black\/50 {
+      background-color: #f3f4f6 !important;
+    }
+    html.light .text-emerald-300 {
+      color: #047857 !important;
+    }
+    html.light .text-amber-300 {
+      color: #b45309 !important;
+    }
+    html.light .text-orange-300,
+    html.light .text-orange-200 {
+      color: #c2410c !important;
+    }
+    html.light .text-purple-200,
+    html.light .text-purple-100 {
+      color: #374151 !important;
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -163,14 +232,14 @@
 <body class="pb-14">
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#0b070e]/90 border-b border-orange-500/20">
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#0d0f12]/92 border-b border-white/10">
     <div class="max-w-2xl mx-auto px-4 pt-3 pb-2.5 space-y-2.5">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-2">
         <!-- Klickbares Logo -> Zurück zur Grundstartseite -->
-        <button type="button" onclick="resetToHome()" title="Zurück zur Grundstartseite" class="brand-home-btn flex items-center gap-3 text-left cursor-pointer focus:outline-none transition">
-          <div class="logo-3d-wrapper">
+        <button type="button" onclick="resetToHome()" title="Zurück zur Grundstartseite" class="brand-home-btn flex items-center gap-2.5 text-left cursor-pointer focus:outline-none transition min-w-0">
+          <div class="logo-3d-wrapper shrink-0">
             <div class="logo-3d-box">
-              <svg class="logo-v-svg w-9 h-9" viewBox="0 0 36 36" fill="none">
+              <svg class="logo-v-svg w-8 h-8" viewBox="0 0 36 36" fill="none">
                 <defs>
                   <linearGradient id="vGoldFrame" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#f3b27a"/>
@@ -178,8 +247,8 @@
                     <stop offset="100%" stop-color="#8b4a24"/>
                   </linearGradient>
                   <linearGradient id="vBerryFill" x1="18" y1="10" x2="18" y2="23" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#6e1945"/>
-                    <stop offset="100%" stop-color="#3a0b24"/>
+                    <stop offset="0%" stop-color="#7c1d4e"/>
+                    <stop offset="100%" stop-color="#450d2b"/>
                   </linearGradient>
                   <radialGradient id="vDotSphere" cx="38%" cy="32%" r="65%">
                     <stop offset="0%" stop-color="#ffd5ad"/>
@@ -187,36 +256,39 @@
                     <stop offset="100%" stop-color="#6b3114"/>
                   </radialGradient>
                 </defs>
-                <rect x="6" y="6" width="24" height="24" rx="6.5" stroke="url(#vGoldFrame)" stroke-width="1.75" fill="rgba(10, 8, 13, 0.85)"/>
+                <rect x="6" y="6" width="24" height="24" rx="6.5" stroke="url(#vGoldFrame)" stroke-width="1.75" fill="rgba(13, 15, 18, 0.9)"/>
                 <path d="M11.6 10.8H14.8L18 18.6L21.2 10.8H24.4L19.4 22.1H16.6L11.6 10.8Z" fill="url(#vBerryFill)" stroke="url(#vGoldFrame)" stroke-width="1.15" stroke-linejoin="round"/>
                 <circle cx="18" cy="25.2" r="1.75" fill="url(#vDotSphere)"/>
               </svg>
             </div>
           </div>
-          <div class="px-3.5 py-1.5 rounded-2xl bg-[#09080c]/95 border border-white/[0.07] hover:border-orange-400/35 shadow-inner transition">
+          <div class="px-3 py-1 rounded-2xl surface-pill bg-[#151820] border border-white/10 transition">
             <div class="flex items-center gap-1.5">
-              <span class="text-base sm:text-lg font-black tracking-tight text-[#8f1d54]">VensuM.</span>
+              <span class="text-base sm:text-lg font-black tracking-tight text-[#a82867]">VensuM.</span>
             </div>
-            <p class="text-[11px] font-medium tracking-widest text-[#c97a42] -mt-0.5">release.drop</p>
+            <p class="text-[11px] font-medium tracking-widest text-[#d97742] -mt-0.5">release.drop</p>
           </div>
         </button>
 
-        <div class="flex items-center gap-2">
-          <button id="favFilterBtn" onclick="toggleFavFilter()" class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#1a1522] border border-white/10 text-amber-300 text-xs font-bold transition hover:border-amber-400/40">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="favFilterBtn" onclick="toggleFavFilter()" title="Merkliste" class="surface-pill flex items-center gap-1 px-2.5 py-2 rounded-full bg-[#151820] border border-white/10 text-amber-300 text-xs font-bold transition hover:border-amber-400/40">
             <span>★</span>
-            <span id="favCount" class="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-[11px] text-amber-300">0</span>
+            <span id="favCount" class="px-1.5 py-0.5 rounded-full bg-amber-500/15 text-[11px] text-amber-300">0</span>
           </button>
-          <button onclick="openAddModal()" title="Eigenen Release / Fund eintragen" class="w-9 h-9 rounded-full bg-[#3a162a] border border-pink-400/25 text-pink-200 font-bold text-lg flex items-center justify-center hover:bg-[#4e1d38] transition">
+          <button id="themeToggleBtn" onclick="toggleTheme()" title="Hell-/Dunkelmodus wechseln" aria-label="Hell-/Dunkelmodus wechseln" class="surface-pill w-9 h-9 rounded-full bg-[#151820] border border-white/10 text-gray-300 flex items-center justify-center hover:border-orange-400/40 transition">
+            <span id="themeIcon" class="text-sm">☀️</span>
+          </button>
+          <button onclick="openAddModal()" title="Eigenen Release / Fund eintragen" class="w-9 h-9 rounded-full bg-[#8e2458]/25 border border-[#8e2458]/50 text-[#f29d6d] font-bold text-lg flex items-center justify-center hover:bg-[#8e2458]/40 transition">
             +
           </button>
-          <button onclick="openStatsModal()" title="Radar-Statistik & Besucherzähler" class="w-9 h-9 rounded-full bg-[#1a1522] border border-white/10 text-purple-200/75 flex items-center justify-center hover:border-orange-400/40 transition">
+          <button onclick="openStatsModal()" title="Radar-Statistik & Besucherzähler" class="surface-pill w-9 h-9 rounded-full bg-[#151820] border border-white/10 text-gray-300 flex items-center justify-center hover:border-orange-400/40 transition">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="20" x2="18" y2="10"></line>
               <line x1="12" y1="20" x2="12" y2="4"></line>
               <line x1="6" y1="20" x2="6" y2="14"></line>
             </svg>
           </button>
-          <button onclick="shareSite()" title="Seite teilen" aria-label="Seite teilen" class="w-9 h-9 rounded-full bg-[#1a1522] border border-white/10 text-purple-200/75 flex items-center justify-center hover:border-orange-400/40 transition">
+          <button onclick="shareSite()" title="Seite teilen" aria-label="Seite teilen" class="surface-pill w-9 h-9 rounded-full bg-[#151820] border border-white/10 text-gray-300 flex items-center justify-center hover:border-orange-400/40 transition">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="18" cy="5" r="3"/>
               <circle cx="6" cy="12" r="3"/>
@@ -227,15 +299,15 @@
         </div>
       </div>
 
-      <!-- Haupt-Navigation: Radar | Kalender | Zubehör & Schutz -->
-      <nav class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#140d19] border border-white/10">
+      <!-- Haupt-Navigation: Radar | Kalender | Zubehör -->
+      <nav class="surface-pill grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#151820] border border-white/10">
         <button id="nav-radar" onclick="switchMainView('radar')" class="py-2 px-2 rounded-xl text-xs font-extrabold btn-berry-copper text-white transition flex items-center justify-center gap-1.5">
           <span>🔥</span><span>Release-Radar</span>
         </button>
-        <button id="nav-calendar" onclick="switchMainView('calendar')" class="py-2 px-2 rounded-xl text-xs font-bold text-purple-200/75 hover:text-white transition flex items-center justify-center gap-1.5">
+        <button id="nav-calendar" onclick="switchMainView('calendar')" class="py-2 px-2 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition flex items-center justify-center gap-1.5">
           <span>📅</span><span>Kalender</span>
         </button>
-        <button id="nav-gear" onclick="switchMainView('gear')" class="py-2 px-2 rounded-xl text-xs font-bold text-purple-200/75 hover:text-white transition flex items-center justify-center gap-1.5">
+        <button id="nav-gear" onclick="switchMainView('gear')" class="py-2 px-2 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition flex items-center justify-center gap-1.5">
           <span>🛡️</span><span>Zubehör</span>
         </button>
       </nav>
@@ -247,162 +319,206 @@
     <!-- ========================================== -->
     <!-- VIEW 1: RELEASE-RADAR (HAUPTANSICHT)       -->
     <!-- ========================================== -->
-    <div id="view-radar" class="space-y-6">
+    <div id="view-radar" class="space-y-7">
 
-      <!-- Hero Spotlight Card -->
-      <section class="hero-spotlight rounded-3xl p-5 relative overflow-hidden">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold mb-3">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Nächster bestätigter Deutschland-Release
+      <!-- BEREICH 1: NÄCHSTER RELEASE (HERO-BANNER) -->
+      <section class="space-y-2.5">
+        <div class="section-divider">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
+            01 • Nächster Release
+          </span>
         </div>
 
-        <h1 class="text-xl sm:text-2xl font-black text-white leading-snug mb-2">
-          Pokémon Valentinstag Kollektion 2027 (DE)
-        </h1>
-        <p class="text-xs sm:text-sm text-purple-200/75 leading-relaxed mb-4">
-          Offizieller deutscher Verkaufsstart am <strong class="text-white">15. Januar 2027</strong>. Offizielle deutsche Valentinstag-Geschenkbox im aufklappbaren Briefkasten-Design: Enthält 20 Mini-Boosterpacks (je 3 Karten), 2 Valentins-Stickerbögen &amp; liebevolle Artworks mit Pikachu, Pummeluff &amp; Feelinara.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-2 mb-4">
-          <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-purple-100">
-            Kollektion &amp; Tin
-          </span>
-          <span class="px-3 py-1.5 rounded-xl bg-orange-500/20 border border-orange-400/30 text-xs font-extrabold text-orange-300">
-            UVP 24,99 €
-          </span>
-          <span class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-300">
-            🟢 UVP-Fair
-          </span>
-          <button onclick="openDetailModal('val27')" class="ml-auto px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition flex items-center gap-1">
-            Händler &amp; Details prüfen <span>→</span>
-          </button>
-        </div>
-
-        <!-- Live Countdown -->
-        <div class="rounded-2xl bg-black/40 border border-white/10 p-3.5 text-center">
-          <div class="text-[10px] font-extrabold uppercase tracking-widest text-purple-300/70 mb-2.5">
-            COUNTDOWN BIS RELEASE (09:00 MEZ)
+        <div class="hero-spotlight rounded-3xl p-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/12 border border-emerald-500/30 text-emerald-300 text-xs font-bold mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Bestätigter Deutschland-Start • 15. Januar 2027
           </div>
-          <div class="grid grid-cols-4 gap-2">
-            <div class="bg-[#1a1122] border border-white/5 rounded-xl py-2.5">
-              <div id="cd-days" class="text-xl sm:text-2xl font-black copper-gradient-text">--</div>
-              <div class="text-[10px] font-bold text-purple-300/60 mt-0.5">TAGE</div>
+
+          <h1 class="text-xl sm:text-2xl font-black text-white leading-snug mb-2">
+            Pokémon Valentinstag Kollektion 2027 (DE)
+          </h1>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
+            Offizielle deutsche Valentinstag-Geschenkbox im aufklappbaren Briefkasten-Design: Enthält 20 Mini-Boosterpacks (je 3 Karten), 2 Valentins-Stickerbögen &amp; Artworks mit Pikachu, Pummeluff &amp; Feelinara.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-gray-200">
+              Kollektion &amp; Tin
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-400/30 text-xs font-extrabold text-orange-300">
+              UVP 24,99 €
+            </span>
+            <span class="px-2.5 py-1.5 rounded-xl bg-emerald-500/12 border border-emerald-400/30 text-[11px] font-bold text-emerald-300">
+              🟢 UVP-Fair
+            </span>
+            <button onclick="openDetailModal('val27')" class="ml-auto px-3.5 py-2 rounded-xl btn-berry-copper text-xs font-extrabold text-white transition flex items-center gap-1">
+              Händler &amp; Details <span>→</span>
+            </button>
+          </div>
+
+          <!-- Ruhiger Countdown -->
+          <div class="surface-subbox rounded-2xl bg-[#0d0f12]/70 border border-white/10 p-3.5 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">
+              Countdown bis Release (09:00 MEZ)
             </div>
-            <div class="bg-[#1a1122] border border-white/5 rounded-xl py-2.5">
-              <div id="cd-hours" class="text-xl sm:text-2xl font-black copper-gradient-text">--</div>
-              <div class="text-[10px] font-bold text-purple-300/60 mt-0.5">STD</div>
-            </div>
-            <div class="bg-[#1a1122] border border-white/5 rounded-xl py-2.5">
-              <div id="cd-mins" class="text-xl sm:text-2xl font-black copper-gradient-text">--</div>
-              <div class="text-[10px] font-bold text-purple-300/60 mt-0.5">MIN</div>
-            </div>
-            <div class="bg-[#1a1122] border border-white/5 rounded-xl py-2.5">
-              <div id="cd-secs" class="text-xl sm:text-2xl font-black copper-gradient-text">--</div>
-              <div class="text-[10px] font-bold text-purple-300/60 mt-0.5">SEK</div>
+            <div class="grid grid-cols-4 gap-2">
+              <div class="surface-pill bg-[#151820] border border-white/10 rounded-xl py-2">
+                <div id="cd-days" class="text-lg sm:text-xl font-black copper-accent-text">--</div>
+                <div class="text-[10px] font-bold text-gray-400 mt-0.5">TAGE</div>
+              </div>
+              <div class="surface-pill bg-[#151820] border border-white/10 rounded-xl py-2">
+                <div id="cd-hours" class="text-lg sm:text-xl font-black copper-accent-text">--</div>
+                <div class="text-[10px] font-bold text-gray-400 mt-0.5">STD</div>
+              </div>
+              <div class="surface-pill bg-[#151820] border border-white/10 rounded-xl py-2">
+                <div id="cd-mins" class="text-lg sm:text-xl font-black copper-accent-text">--</div>
+                <div class="text-[10px] font-bold text-gray-400 mt-0.5">MIN</div>
+              </div>
+              <div class="surface-pill bg-[#151820] border border-white/10 rounded-xl py-2">
+                <div id="cd-secs" class="text-lg sm:text-xl font-black copper-accent-text">--</div>
+                <div class="text-[10px] font-bold text-gray-400 mt-0.5">SEK</div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Direkt-Radar (Top 12 Händler DE) -->
-      <section class="glass-card rounded-3xl p-4 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-purple-200/80">
-            DIREKT-RADAR (TOP 12 HÄNDLER IN DE: MEISTGEKAUFT → SELTEN ONLINE)
-          </div>
-          <div class="inline-flex rounded-xl bg-black/50 p-1 border border-white/10">
-            <button id="sortPopBtn" onclick="setRetailerSort('pop')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#8e2458] text-white transition">
-              🔥 Meistgekauft
-            </button>
-            <button id="sortAlphaBtn" onclick="setRetailerSort('alpha')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-purple-300/70 hover:text-white transition">
-              A–Z
-            </button>
-          </div>
-        </div>
-
-        <div id="retailerGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-      </section>
-
-      <!-- Such- und Filter-Steuerung -->
+      <!-- BEREICH 2: GROSSE SUCHE & FILTER (DIREKT UNTER DEM BANNER) -->
       <section class="space-y-3">
-        <div class="relative">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-300/50 text-sm">🔍</span>
-          <input 
-            id="searchInput" 
-            type="text" 
-            oninput="renderDrops()" 
-            placeholder="Set, Top-Trainer-Box, Kollektion oder Pokémon suchen..." 
-            class="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#160f1c] border border-orange-500/25 text-sm text-white placeholder-purple-300/45 focus:outline-none focus:border-orange-400"
-          />
+        <div class="section-divider">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
+            02 • Suche &amp; Filter
+          </span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <select id="typeFilter" onchange="renderDrops()" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#160f1c] border border-orange-500/25 text-sm text-purple-100 focus:outline-none focus:border-orange-400">
-            <option value="ALL">Alle Produktarten</option>
-            <option value="Kollektion & Tin">Kollektion &amp; Tin</option>
-            <option value="Hauptset / Display">Hauptset / Display</option>
-            <option value="Top-Trainer-Box">Top-Trainer-Box</option>
-            <option value="Spezial-Erweiterung">Spezial-Erweiterung</option>
-            <option value="Blister & Bundle">Blister &amp; Bundle</option>
-          </select>
+        <div class="clean-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+          <!-- Große, gut erreichbare Suchleiste -->
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-base">🔍</span>
+            <input 
+              id="searchInput" 
+              type="text" 
+              oninput="renderDrops()" 
+              placeholder="Set, Top-Trainer-Box oder Pokémon suchen..." 
+              class="surface-pill w-full pl-11 pr-10 py-3.5 rounded-2xl bg-[#0d0f12] border border-white/15 text-base text-white placeholder-gray-400 focus:outline-none focus:border-[#d97742] transition"
+            />
+            <button type="button" onclick="document.getElementById('searchInput').value=''; renderDrops();" title="Suche leeren" class="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-400 flex items-center justify-center">
+              ✕
+            </button>
+          </div>
 
-          <select id="dateSort" onchange="renderDrops()" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#160f1c] border border-orange-500/25 text-sm text-purple-100 focus:outline-none focus:border-orange-400">
-            <option value="ASC">Datum: Nächster zuerst</option>
-            <option value="DESC">Datum: Spätester zuerst</option>
-          </select>
-        </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <select id="typeFilter" onchange="renderDrops()" class="surface-pill w-full px-3.5 py-2.5 rounded-xl bg-[#0d0f12] border border-white/10 text-sm text-gray-200 focus:outline-none focus:border-[#d97742]">
+              <option value="ALL">Alle Produktarten</option>
+              <option value="Kollektion & Tin">Kollektion &amp; Tin</option>
+              <option value="Hauptset / Display">Hauptset / Display</option>
+              <option value="Top-Trainer-Box">Top-Trainer-Box</option>
+              <option value="Spezial-Erweiterung">Spezial-Erweiterung</option>
+              <option value="Blister & Bundle">Blister &amp; Bundle</option>
+            </select>
 
-        <!-- Status Tabs + Filter für bereits erschienene Sets -->
-        <div class="space-y-2">
-          <div id="statusTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <select id="dateSort" onchange="renderDrops()" class="surface-pill w-full px-3.5 py-2.5 rounded-xl bg-[#0d0f12] border border-white/10 text-sm text-gray-200 focus:outline-none focus:border-[#d97742]">
+              <option value="ASC">Datum: Nächster zuerst</option>
+              <option value="DESC">Datum: Spätester zuerst</option>
+            </select>
+          </div>
+
+          <!-- Status Tabs -->
+          <div id="statusTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5">
             <button onclick="setStatusTab('ALL', this)" class="status-tab active px-4 py-2 rounded-full text-xs font-extrabold btn-berry-copper text-white whitespace-nowrap">
               Alle Drops (<span id="count-all">10</span>)
             </button>
-            <button onclick="setStatusTab('Angekündigt', this)" class="status-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap hover:border-orange-400/40">
-              Angekündigt (<span id="count-announced">2</span>)
-            </button>
-            <button onclick="setStatusTab('Vorbestellbar', this)" class="status-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap hover:border-orange-400/40">
+            <button onclick="setStatusTab('Vorbestellbar', this)" class="status-tab surface-pill px-4 py-2 rounded-full text-xs font-bold bg-[#0d0f12] border border-white/10 text-gray-300 whitespace-nowrap hover:border-orange-400/40">
               Vorbestellbar (<span id="count-preorder">7</span>)
             </button>
-            <button onclick="setStatusTab('Restock-Radar', this)" class="status-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap hover:border-orange-400/40">
+            <button onclick="setStatusTab('Angekündigt', this)" class="status-tab surface-pill px-4 py-2 rounded-full text-xs font-bold bg-[#0d0f12] border border-white/10 text-gray-300 whitespace-nowrap hover:border-orange-400/40">
+              Angekündigt (<span id="count-announced">2</span>)
+            </button>
+            <button onclick="setStatusTab('Restock-Radar', this)" class="status-tab surface-pill px-4 py-2 rounded-full text-xs font-bold bg-[#0d0f12] border border-white/10 text-gray-300 whitespace-nowrap hover:border-orange-400/40">
               Restock-Radar (<span id="count-restock">1</span>)
             </button>
           </div>
 
-          <div class="flex items-center justify-between px-1">
-            <button id="hideReleasedBtn" onclick="toggleHideReleased()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#160f1c] border border-white/10 text-xs font-bold text-purple-200/80 hover:border-orange-400/40 transition">
-              <span id="hideReleasedDot" class="w-2 h-2 rounded-full bg-purple-400/50"></span>
+          <div class="flex items-center justify-between pt-1 border-t border-white/10">
+            <button id="hideReleasedBtn" onclick="toggleHideReleased()" class="surface-pill inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0d0f12] border border-white/10 text-xs font-bold text-gray-300 hover:border-orange-400/40 transition">
+              <span id="hideReleasedDot" class="w-2 h-2 rounded-full bg-gray-500"></span>
               <span>Bereits erschienene ausblenden</span>
             </button>
-            <span id="visibleDropCounter" class="text-[11px] font-semibold text-purple-300/60"></span>
+            <span id="visibleDropCounter" class="text-xs font-bold text-gray-400"></span>
           </div>
         </div>
       </section>
 
-      <!-- Release Liste -->
-      <section id="dropList" class="space-y-4"></section>
+      <!-- BEREICH 3: KOMMENDE RELEASES & RESTOCKS -->
+      <section class="space-y-3">
+        <div class="section-divider">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
+            03 • Release- &amp; Restock-Übersicht
+          </span>
+        </div>
+
+        <div id="dropList" class="space-y-4"></div>
+      </section>
+
+      <!-- BEREICH 4: HÄNDLER-DIREKT-RADAR (KOMPAKT & EINKLAPPBAR) -->
+      <section class="space-y-2.5">
+        <div class="section-divider">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
+            04 • Händler-Schnellzugriff (DE)
+          </span>
+        </div>
+
+        <div class="clean-card rounded-3xl p-4 sm:p-5">
+          <button type="button" onclick="toggleRetailerDrawer()" class="w-full flex items-center justify-between gap-2 text-left">
+            <div>
+              <div class="text-sm font-extrabold text-white">Top 12 Pokémon-Händler in Deutschland</div>
+              <div class="text-xs text-gray-400 mt-0.5">Cardmarket, Card-Corner, Smyths, MediaMarkt, Müller &amp; mehr</div>
+            </div>
+            <span id="retailerDrawerBadge" class="surface-pill px-3 py-1.5 rounded-xl bg-[#0d0f12] border border-white/10 text-xs font-bold text-orange-300 shrink-0">
+              Anzeigen ▾
+            </span>
+          </button>
+
+          <div id="retailerDrawerBody" class="hidden mt-4 pt-3.5 border-t border-white/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-gray-400">Sortierung wählen:</span>
+              <div class="surface-subbox inline-flex rounded-xl bg-[#0d0f12] p-1 border border-white/10">
+                <button id="sortPopBtn" onclick="setRetailerSort('pop')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#8e2458] text-white transition">
+                  🔥 Meistgekauft
+                </button>
+                <button id="sortAlphaBtn" onclick="setRetailerSort('alpha')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition">
+                  A–Z
+                </button>
+              </div>
+            </div>
+            <div id="retailerGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+      </section>
+
     </div>
 
     <!-- ========================================== -->
     <!-- VIEW 2: INTERAKTIVER RELEASE-KALENDER      -->
     <!-- ========================================== -->
     <div id="view-calendar" class="hidden space-y-5">
-      <section class="glass-card rounded-3xl p-5">
+      <section class="clean-card rounded-3xl p-5">
         <div class="flex items-center justify-between gap-2 mb-4">
           <div>
             <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-300">DE-RELEASE-KALENDER</div>
             <h2 id="calMonthTitle" class="text-xl font-black text-white">Januar 2027</h2>
           </div>
           <div class="flex items-center gap-1.5">
-            <button onclick="changeCalMonth(-1)" class="w-9 h-9 rounded-xl bg-black/50 border border-white/15 text-white font-bold hover:border-orange-400/50 transition">‹</button>
-            <button onclick="resetCalMonth()" class="px-2.5 h-9 rounded-xl bg-black/50 border border-white/15 text-[11px] font-bold text-purple-200 hover:border-orange-400/50 transition">Start</button>
-            <button onclick="changeCalMonth(1)" class="w-9 h-9 rounded-xl bg-black/50 border border-white/15 text-white font-bold hover:border-orange-400/50 transition">›</button>
+            <button onclick="changeCalMonth(-1)" class="surface-pill w-9 h-9 rounded-xl bg-[#0d0f12] border border-white/15 text-white font-bold hover:border-orange-400/50 transition">‹</button>
+            <button onclick="resetCalMonth()" class="surface-pill px-2.5 h-9 rounded-xl bg-[#0d0f12] border border-white/15 text-[11px] font-bold text-gray-300 hover:border-orange-400/50 transition">Start</button>
+            <button onclick="changeCalMonth(1)" class="surface-pill w-9 h-9 rounded-xl bg-[#0d0f12] border border-white/15 text-white font-bold hover:border-orange-400/50 transition">›</button>
           </div>
         </div>
 
         <!-- Kalender Filter -->
         <div class="grid grid-cols-2 gap-2 mb-4">
-          <select id="calTypeFilter" onchange="renderCalendar()" class="w-full px-3 py-2 rounded-xl bg-black/45 border border-white/15 text-xs text-purple-100 focus:outline-none focus:border-orange-400">
+          <select id="calTypeFilter" onchange="renderCalendar()" class="surface-pill w-full px-3 py-2 rounded-xl bg-[#0d0f12] border border-white/15 text-xs text-gray-200 focus:outline-none focus:border-orange-400">
             <option value="ALL">Alle Produktarten</option>
             <option value="Kollektion & Tin">Kollektion &amp; Tin</option>
             <option value="Top-Trainer-Box">Top-Trainer-Box</option>
@@ -410,7 +526,7 @@
             <option value="Spezial-Erweiterung">Spezial-Erweiterung</option>
             <option value="Blister & Bundle">Blister &amp; Bundle</option>
           </select>
-          <select id="calStatusFilter" onchange="renderCalendar()" class="w-full px-3 py-2 rounded-xl bg-black/45 border border-white/15 text-xs text-purple-100 focus:outline-none focus:border-orange-400">
+          <select id="calStatusFilter" onchange="renderCalendar()" class="surface-pill w-full px-3 py-2 rounded-xl bg-[#0d0f12] border border-white/15 text-xs text-gray-200 focus:outline-none focus:border-orange-400">
             <option value="ALL">Alle Status</option>
             <option value="Vorbestellbar">Vorbestellbar</option>
             <option value="Angekündigt">Angekündigt</option>
@@ -419,7 +535,7 @@
         </div>
 
         <!-- Wochentage -->
-        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold text-purple-300/60 mb-1.5">
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold text-gray-400 mb-1.5">
           <div>MO</div><div>DI</div><div>MI</div><div>DO</div><div>FR</div><div>SA</div><div>SO</div>
         </div>
 
@@ -427,7 +543,7 @@
         <div id="calGrid" class="grid grid-cols-7 gap-1.5"></div>
 
         <!-- Legende -->
-        <div class="flex flex-wrap items-center gap-3 mt-4 pt-3 border-t border-white/10 text-[11px] text-purple-200/75">
+        <div class="flex flex-wrap items-center gap-3 mt-4 pt-3 border-t border-white/10 text-[11px] text-gray-300">
           <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>Vorbestellbar</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>Angekündigt</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Restock</span>
@@ -437,7 +553,7 @@
       <!-- Releases im gewählten Monat -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
-          <h3 id="calListHeading" class="text-xs font-extrabold uppercase tracking-wider text-purple-200/80">
+          <h3 id="calListHeading" class="text-xs font-extrabold uppercase tracking-wider text-gray-400">
             Releases in diesem Monat
           </h3>
           <a href="https://www.tcgcheck.de/releases/index?tcg=pokemon" target="_blank" rel="noopener" class="text-[11px] font-bold text-orange-300 hover:underline">
@@ -457,7 +573,7 @@
           🛡️ Sammler-Schutz &amp; Pflege
         </div>
         <h2 class="text-xl font-black text-white mb-1.5">Zubehör für Karten &amp; versiegelte Boxen</h2>
-        <p class="text-xs sm:text-sm text-purple-200/75 leading-relaxed">
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
           Kuratierte Grundausstattung zum Schutz wertvoller Einzelkarten, Top-Trainer-Boxen (ETBs) und Booster-Displays – inklusive fairen Richtpreisen und Direkt-Suche.
         </p>
       </section>
@@ -467,13 +583,13 @@
         <button onclick="setGearFilter('ALL', this)" class="gear-tab px-4 py-2 rounded-full text-xs font-extrabold btn-berry-copper text-white whitespace-nowrap">
           Alles Zubehör
         </button>
-        <button onclick="setGearFilter('Karten-Schutz', this)" class="gear-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap">
+        <button onclick="setGearFilter('Karten-Schutz', this)" class="gear-tab surface-pill px-4 py-2 rounded-full text-xs font-bold bg-[#151820] border border-white/10 text-gray-300 whitespace-nowrap">
           Sleeves &amp; Toploader
         </button>
-        <button onclick="setGearFilter('Boxen & Cases', this)" class="gear-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap">
+        <button onclick="setGearFilter('Boxen & Cases', this)" class="gear-tab surface-pill px-4 py-2 rounded-full text-xs font-bold bg-[#151820] border border-white/10 text-gray-300 whitespace-nowrap">
           ETB &amp; Display Cases
         </button>
-        <button onclick="setGearFilter('Ordner & Pflege', this)" class="gear-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap">
+        <button onclick="setGearFilter('Ordner & Pflege', this)" class="gear-tab surface-pill px-4 py-2 rounded-full text-xs font-bold bg-[#151820] border border-white/10 text-gray-300 whitespace-nowrap">
           Ordner &amp; Reinigung
         </button>
       </div>
@@ -481,33 +597,33 @@
       <section id="gearList" class="space-y-4"></section>
     </div>
 
-    <!-- Dezenter Footer mit Besucher-, Update- & Versions-Info -->
+    <!-- Dezenter Footer -->
     <footer class="mt-10 pt-5 border-t border-white/10 text-center space-y-2">
-      <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-purple-300/65">
+      <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-gray-400">
         <span>👁️ Radar-Aufrufe: <strong id="footerViews" class="text-orange-300">1</strong></span>
         <span>•</span>
         <span>🛒 Shop-Checks: <strong id="footerClicks" class="text-emerald-300">0</strong></span>
         <span>•</span>
-        <a href="https://www.tcgcheck.de/" target="_blank" rel="noopener" class="text-purple-200/80 hover:text-orange-300 underline">
+        <a href="https://www.tcgcheck.de/" target="_blank" rel="noopener" class="text-gray-300 hover:text-orange-300 underline">
           Release-Abgleich: TCGCheck.de ↗
         </a>
       </div>
-      <p class="text-[10px] text-purple-300/45">
-        VensuM. release.drop • <span class="text-orange-300/80 font-bold">Version 1.6</span> • Alle Angaben &amp; UVP-Preise ohne Gewähr
+      <p class="text-[10px] text-gray-500">
+        VensuM. release.drop • <span class="text-orange-300 font-bold">Version 2.0</span> • Alle Angaben &amp; UVP-Preise ohne Gewähr
       </p>
     </footer>
 
   </main>
 
   <!-- Toast-Benachrichtigung für Teilen / Kopieren -->
-  <div id="shareToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#1e1426] border border-orange-400/50 text-xs font-bold text-white shadow-2xl">
+  <div id="shareToast" class="clean-card fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-2xl border border-orange-400/50 text-xs font-bold text-white shadow-2xl">
     <span>✅</span>
     <span id="shareToastText">Set-Info zum Teilen kopiert!</span>
   </div>
 
   <!-- Detail Modal für Händler, Richtpreise & Handy-QR-Code -->
-  <div id="detailModal" onclick="if(event.target === this) closeAllModals()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="glass-card w-full max-w-lg rounded-3xl p-5 sm:p-6 border border-orange-500/40 max-h-[90vh] overflow-y-auto">
+  <div id="detailModal" onclick="if(event.target === this) closeAllModals()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="clean-card w-full max-w-lg rounded-3xl p-5 sm:p-6 border border-orange-500/40 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3 mb-3">
         <span id="modalBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300"></span>
         <div class="flex items-center gap-2">
@@ -519,28 +635,28 @@
       </div>
       <div id="modalCode" class="text-xs font-extrabold text-orange-300 mb-1"></div>
       <h2 id="modalTitle" class="text-xl font-black text-white mb-2"></h2>
-      <p id="modalDesc" class="text-sm text-purple-200/80 mb-3 leading-relaxed"></p>
+      <p id="modalDesc" class="text-sm text-gray-300 mb-3 leading-relaxed"></p>
 
       <!-- UVP-Preis-Ampel -->
-      <div id="modalPriceAdvice" class="px-3.5 py-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 text-xs text-emerald-200 mb-4 leading-snug"></div>
+      <div id="modalPriceAdvice" class="px-3.5 py-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 text-xs text-emerald-300 mb-4 leading-snug"></div>
       
       <div class="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-black/40 border border-white/10 mb-4">
         <div>
-          <div class="text-[10px] uppercase font-bold text-purple-300/60">DE-Release</div>
+          <div class="text-[10px] uppercase font-bold text-gray-400">DE-Release</div>
           <div id="modalDate" class="text-sm font-extrabold text-white mt-0.5"></div>
         </div>
         <div>
-          <div class="text-[10px] uppercase font-bold text-purple-300/60">Offizielle UVP / Richtpreis</div>
+          <div class="text-[10px] uppercase font-bold text-gray-400">Offizielle UVP / Richtpreis</div>
           <div id="modalUvp" class="text-sm font-extrabold text-orange-300 mt-0.5"></div>
         </div>
       </div>
 
       <!-- Handy QR-Code Box -->
-      <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-black/50 border border-orange-400/25 mb-5">
+      <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-black/45 border border-orange-400/25 mb-5">
         <img id="modalQrImg" src="" alt="Shop QR Code" class="w-20 h-20 rounded-xl bg-white p-1 shrink-0" />
         <div>
           <div class="text-xs font-extrabold text-white mb-0.5">Handy-Schnellzugriff (QR-Code)</div>
-          <div id="modalQrLabel" class="text-[11px] text-purple-200/75 leading-snug mb-1.5">
+          <div id="modalQrLabel" class="text-[11px] text-gray-300 leading-snug mb-1.5">
             Scanne den QR-Code oder öffne direkt die geprüfte Shop-Übersicht.
           </div>
           <a id="modalQrDirectBtn" href="#" target="_blank" rel="noopener" onclick="trackShopClick()" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg btn-berry-copper text-[11px] font-extrabold text-white">
@@ -549,7 +665,7 @@
         </div>
       </div>
 
-      <div class="text-xs font-extrabold uppercase tracking-wider text-purple-200/75 mb-2.5">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-gray-400 mb-2.5">
         Händler-Check &amp; Direkt-Links (DE):
       </div>
       <div id="modalRetailerLinks" class="space-y-2"></div>
@@ -557,21 +673,21 @@
   </div>
 
   <!-- Modal zum Hinzufügen eigener Drops / Releases -->
-  <div id="addModal" onclick="if(event.target === this) closeAllModals()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="glass-card w-full max-w-md rounded-3xl p-5 sm:p-6 border border-orange-500/40">
+  <div id="addModal" onclick="if(event.target === this) closeAllModals()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="clean-card w-full max-w-md rounded-3xl p-5 sm:p-6 border border-orange-500/40">
       <div class="flex items-center justify-between mb-4">
         <h2 class="text-lg font-black text-white">Neuen Drop eintragen</h2>
         <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center">✕</button>
       </div>
       <form onsubmit="saveCustomDrop(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-purple-200/80 mb-1">Produktname (DE)</label>
-          <input id="newTitle" required type="text" placeholder="z.B. Mega-Entwicklung Top-Trainer-Box (DE)" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+          <label class="block text-xs font-bold text-gray-300 mb-1">Produktname (DE)</label>
+          <input id="newTitle" required type="text" placeholder="z.B. Mega-Entwicklung Top-Trainer-Box (DE)" class="surface-pill w-full px-3.5 py-2.5 rounded-xl bg-[#0d0f12] border border-white/15 text-sm text-white">
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-purple-200/80 mb-1">Produktart</label>
-            <select id="newType" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+            <label class="block text-xs font-bold text-gray-300 mb-1">Produktart</label>
+            <select id="newType" class="surface-pill w-full px-3 py-2.5 rounded-xl bg-[#0d0f12] border border-white/15 text-sm text-white">
               <option value="Kollektion & Tin">Kollektion &amp; Tin</option>
               <option value="Top-Trainer-Box">Top-Trainer-Box</option>
               <option value="Hauptset / Display">Hauptset / Display</option>
@@ -580,8 +696,8 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-purple-200/80 mb-1">Status</label>
-            <select id="newStatus" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+            <label class="block text-xs font-bold text-gray-300 mb-1">Status</label>
+            <select id="newStatus" class="surface-pill w-full px-3 py-2.5 rounded-xl bg-[#0d0f12] border border-white/15 text-sm text-white">
               <option value="Vorbestellbar">Vorbestellbar</option>
               <option value="Angekündigt">Angekündigt</option>
               <option value="Restock-Radar">Restock-Radar</option>
@@ -590,17 +706,17 @@
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-purple-200/80 mb-1">Release-Datum</label>
-            <input id="newDate" required type="date" value="2027-02-12" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+            <label class="block text-xs font-bold text-gray-300 mb-1">Release-Datum</label>
+            <input id="newDate" required type="date" value="2027-02-12" class="surface-pill w-full px-3 py-2.5 rounded-xl bg-[#0d0f12] border border-white/15 text-sm text-white">
           </div>
           <div>
-            <label class="block text-xs font-bold text-purple-200/80 mb-1">UVP (€)</label>
-            <input id="newUvp" required type="text" placeholder="54,99 €" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white">
+            <label class="block text-xs font-bold text-gray-300 mb-1">UVP (€)</label>
+            <input id="newUvp" required type="text" placeholder="54,99 €" class="surface-pill w-full px-3 py-2.5 rounded-xl bg-[#0d0f12] border border-white/15 text-sm text-white">
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-purple-200/80 mb-1">Beschreibung / Inhalt</label>
-          <textarea id="newDesc" rows="2" placeholder="Kurze Info zu Boostern, Promokarten oder Händler-Funden..." class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white"></textarea>
+          <label class="block text-xs font-bold text-gray-300 mb-1">Beschreibung / Inhalt</label>
+          <textarea id="newDesc" rows="2" placeholder="Kurze Info zu Boostern, Promokarten oder Händler-Funden..." class="surface-pill w-full px-3.5 py-2 rounded-xl bg-[#0d0f12] border border-white/15 text-sm text-white"></textarea>
         </div>
         <button type="submit" class="w-full py-3 rounded-2xl btn-berry-copper text-sm font-extrabold text-white mt-2">
           In den Radar übernehmen
@@ -610,8 +726,8 @@
   </div>
 
   <!-- Statistik & Update-Quellen Modal -->
-  <div id="statsModal" onclick="if(event.target === this) closeAllModals()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="glass-card w-full max-w-md rounded-3xl p-5 sm:p-6 border border-orange-500/40 space-y-4">
+  <div id="statsModal" onclick="if(event.target === this) closeAllModals()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="clean-card w-full max-w-md rounded-3xl p-5 sm:p-6 border border-orange-500/40 space-y-4">
       <div class="flex items-center justify-between">
         <h2 class="text-lg font-black text-white">Radar-Statistik &amp; Quellen</h2>
         <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center">✕</button>
@@ -619,29 +735,29 @@
 
       <div class="grid grid-cols-3 gap-2.5 text-center">
         <div class="p-3 rounded-2xl bg-black/45 border border-white/10">
-          <div id="statViews" class="text-xl font-black copper-gradient-text">1</div>
-          <div class="text-[10px] font-bold text-purple-300/70 mt-0.5">AUFRUFE</div>
+          <div id="statViews" class="text-xl font-black copper-accent-text">1</div>
+          <div class="text-[10px] font-bold text-gray-400 mt-0.5">AUFRUFE</div>
         </div>
         <div class="p-3 rounded-2xl bg-black/45 border border-white/10">
           <div id="statClicks" class="text-xl font-black text-emerald-300">0</div>
-          <div class="text-[10px] font-bold text-purple-300/70 mt-0.5">SHOP-KLICKS</div>
+          <div class="text-[10px] font-bold text-gray-400 mt-0.5">SHOP-KLICKS</div>
         </div>
         <div class="p-3 rounded-2xl bg-black/45 border border-white/10">
           <div id="statFavs" class="text-xl font-black text-amber-300">0</div>
-          <div class="text-[10px] font-bold text-purple-300/70 mt-0.5">MERKLISTE</div>
+          <div class="text-[10px] font-bold text-gray-400 mt-0.5">MERKLISTE</div>
         </div>
       </div>
 
       <div class="p-3.5 rounded-2xl bg-black/40 border border-white/10 space-y-2">
         <div class="text-xs font-extrabold text-white">Externe Release- &amp; News-Quellen</div>
-        <p class="text-[11px] text-purple-200/75 leading-relaxed">
+        <p class="text-[11px] text-gray-300 leading-relaxed">
           Prüfe hier schnell neue DE-Ankündigungen und trage sie bei Bedarf über das <strong class="text-white">+</strong> oben rechts ein:
         </p>
         <div class="flex flex-wrap gap-2 pt-1">
-          <a href="https://www.tcgcheck.de/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-orange-500/20 border border-orange-400/30 text-xs font-bold text-orange-200">
+          <a href="https://www.tcgcheck.de/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-400/30 text-xs font-bold text-orange-300">
             TCGCheck Hauptseite ↗
           </a>
-          <a href="https://www.tcgcheck.de/releases/index?tcg=pokemon" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-purple-500/20 border border-purple-400/30 text-xs font-bold text-purple-200">
+          <a href="https://www.tcgcheck.de/releases/index?tcg=pokemon" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-gray-200">
             TCGCheck Kalender ↗
           </a>
         </div>
@@ -650,7 +766,6 @@
   </div>
 
   <script>
-    // Hilfsfunktion: Bereinigt Suchbegriffe von 2026/2027, damit Shop-Suchen keine 0-Treffer-Seiten öffnen
     function cleanShopTerm(raw) {
       return (raw || '')
         .replace(/\b202[6-9]\b/g, '')
@@ -658,7 +773,6 @@
         .trim();
     }
 
-    // Hilfsfunktion: Geprüfte Cardmarket-Kategorie je Produkttyp (verhindert leere Cardmarket-Seiten!)
     function getSafeCardmarketUrl(drop) {
       if (drop && drop.cardmarketUrl) return drop.cardmarketUrl;
       const t = (drop && drop.type) || '';
@@ -1027,13 +1141,45 @@
     let showOnlyFavs = false;
     let hideReleased = false;
     let currentGearCat = 'ALL';
+    let retailerDrawerOpen = false;
 
-    // Kalender-Status (Start: Januar 2027)
+    // Theme (Dark / Light)
+    function applyTheme(mode) {
+      const htmlEl = document.documentElement;
+      const iconEl = document.getElementById('themeIcon');
+      if (mode === 'light') {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+        if (iconEl) iconEl.textContent = '🌙';
+      } else {
+        htmlEl.classList.remove('light');
+        htmlEl.classList.add('dark');
+        if (iconEl) iconEl.textContent = '☀️';
+      }
+    }
+
+    function toggleTheme() {
+      const isLight = document.documentElement.classList.contains('light');
+      const next = isLight ? 'dark' : 'light';
+      localStorage.setItem('vensum_theme', next);
+      applyTheme(next);
+      showToast(next === 'light' ? 'Heller Modus aktiviert' : 'Dunkler Modus aktiviert');
+    }
+
+    applyTheme(localStorage.getItem('vensum_theme') || 'dark');
+
+    function toggleRetailerDrawer() {
+      retailerDrawerOpen = !retailerDrawerOpen;
+      const body = document.getElementById('retailerDrawerBody');
+      const badge = document.getElementById('retailerDrawerBadge');
+      body.classList.toggle('hidden', !retailerDrawerOpen);
+      badge.textContent = retailerDrawerOpen ? 'Ausblenden ▴' : 'Anzeigen ▾';
+    }
+
     let calYear = 2027;
     let calMonth = 0;
     let selectedCalDate = null;
 
-    // Besucher- & Klick-Zähler
     let stats = JSON.parse(localStorage.getItem('vensum_stats') || '{"views": 0, "clicks": 0}');
     stats.views += 1;
     localStorage.setItem('vensum_stats', JSON.stringify(stats));
@@ -1073,17 +1219,11 @@
       window._toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
         toast.classList.remove('flex');
-      }, 2600);
+      }, 2400);
     }
 
-    // =========================================================================
-    // KLICK AUF VENSUM-LOGO -> ZURÜCK ZUR GRUNDSTARTSEITE
-    // =========================================================================
     function resetToHome() {
-      // Offene Modals schließen
       hideModalDomOnly();
-
-      // Suche & Filter auf Ausgangszustand zurücksetzen
       const searchEl = document.getElementById('searchInput');
       if (searchEl) searchEl.value = '';
       document.getElementById('typeFilter').value = 'ALL';
@@ -1093,7 +1233,7 @@
       document.querySelectorAll('.status-tab').forEach((el, i) => {
         el.className = i === 0
           ? 'status-tab active px-4 py-2 rounded-full text-xs font-extrabold btn-berry-copper text-white whitespace-nowrap'
-          : 'status-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap hover:border-orange-400/40';
+          : 'status-tab surface-pill px-4 py-2 rounded-full text-xs font-bold bg-[#0d0f12] border border-white/10 text-gray-300 whitespace-nowrap hover:border-orange-400/40';
       });
 
       if (showOnlyFavs) {
@@ -1104,8 +1244,8 @@
 
       if (hideReleased) {
         hideReleased = false;
-        document.getElementById('hideReleasedBtn').className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#160f1c] border border-white/10 text-xs font-bold text-purple-200/80 hover:border-orange-400/40 transition';
-        document.getElementById('hideReleasedDot').className = 'w-2 h-2 rounded-full bg-purple-400/50';
+        document.getElementById('hideReleasedBtn').className = 'surface-pill inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0d0f12] border border-white/10 text-xs font-bold text-gray-300 hover:border-orange-400/40 transition';
+        document.getElementById('hideReleasedDot').className = 'w-2 h-2 rounded-full bg-gray-500';
       }
 
       switchMainView('radar');
@@ -1113,9 +1253,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // =========================================================================
-    // HANDY-ZURÜCK-TASTE FÜR POPUP-FENSTER (MODALS)
-    // =========================================================================
     let activeModalOpen = false;
 
     function registerModalHistory() {
@@ -1175,11 +1312,7 @@
       const drop = getAllDrops().find(d => d.id === id);
       if (!drop) return;
       const appUrl = window.location.href;
-      const shareText = `🔥 Pokémon TCG DE Release-Check:
-${drop.title}
-📅 Release: ${drop.dateLabel}
-💶 UVP: ${drop.uvp} (${drop.uvpBadge || 'UVP-Check'})
-👉 Mehr im VensuM. release.drop Radar: ${appUrl}`;
+      const shareText = `🔥 Pokémon TCG DE Release-Check:\n${drop.title}\n📅 Release: ${drop.dateLabel}\n💶 UVP: ${drop.uvp} (${drop.uvpBadge || 'UVP-Check'})\n👉 Mehr im VensuM. release.drop Radar: ${appUrl}`;
 
       if (navigator.share) {
         navigator.share({
@@ -1203,11 +1336,11 @@ ${drop.title}
       const btn = document.getElementById('hideReleasedBtn');
       const dot = document.getElementById('hideReleasedDot');
       if (hideReleased) {
-        btn.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/45 text-xs font-extrabold text-emerald-200 transition';
+        btn.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/45 text-xs font-extrabold text-emerald-300 transition';
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
       } else {
-        btn.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#160f1c] border border-white/10 text-xs font-bold text-purple-200/80 hover:border-orange-400/40 transition';
-        dot.className = 'w-2 h-2 rounded-full bg-purple-400/50';
+        btn.className = 'surface-pill inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0d0f12] border border-white/10 text-xs font-bold text-gray-300 hover:border-orange-400/40 transition';
+        dot.className = 'w-2 h-2 rounded-full bg-gray-500';
       }
       renderDrops();
     }
@@ -1218,7 +1351,7 @@ ${drop.title}
         const btn = document.getElementById(`nav-${v}`);
         btn.className = v === viewName
           ? 'py-2 px-2 rounded-xl text-xs font-extrabold btn-berry-copper text-white transition flex items-center justify-center gap-1.5'
-          : 'py-2 px-2 rounded-xl text-xs font-bold text-purple-200/75 hover:text-white transition flex items-center justify-center gap-1.5';
+          : 'py-2 px-2 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition flex items-center justify-center gap-1.5';
       });
       if (viewName === 'calendar') renderCalendar();
       if (viewName === 'gear') renderGear();
@@ -1239,10 +1372,10 @@ ${drop.title}
       retailerSort = mode;
       document.getElementById('sortPopBtn').className = mode === 'pop'
         ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#8e2458] text-white transition'
-        : 'px-2.5 py-1 rounded-lg text-xs font-bold text-purple-300/70 hover:text-white transition';
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition';
       document.getElementById('sortAlphaBtn').className = mode === 'alpha'
         ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#8e2458] text-white transition'
-        : 'px-2.5 py-1 rounded-lg text-xs font-bold text-purple-300/70 hover:text-white transition';
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition';
       renderRetailers();
     }
 
@@ -1251,11 +1384,11 @@ ${drop.title}
         retailerSort === 'pop' ? a.rank - b.rank : a.name.localeCompare(b.name)
       );
       document.getElementById('retailerGrid').innerHTML = sorted.map(r => `
-        <a href="${r.homeUrl}" target="_blank" rel="noopener" onclick="trackShopClick()" class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#100a15] border border-white/10 hover:border-orange-400/50 transition group">
-          <span class="text-xs font-bold text-purple-100 truncate">
+        <a href="${r.homeUrl}" target="_blank" rel="noopener" onclick="trackShopClick()" class="surface-pill flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#0d0f12] border border-white/10 hover:border-orange-400/50 transition group">
+          <span class="text-xs font-bold text-gray-200 truncate">
             <span class="text-orange-400 mr-1">#${r.rank}</span>${r.name}
           </span>
-          <span class="text-purple-400 group-hover:text-orange-300 text-xs ml-1">↗</span>
+          <span class="text-gray-400 group-hover:text-orange-300 text-xs ml-1">↗</span>
         </a>
       `).join('');
     }
@@ -1273,8 +1406,8 @@ ${drop.title}
     function toggleFavFilter() {
       showOnlyFavs = !showOnlyFavs;
       const btn = document.getElementById('favFilterBtn');
-      btn.classList.toggle('bg-amber-500/35', showOnlyFavs);
-      btn.classList.toggle('border-amber-300', showOnlyFavs);
+      btn.classList.toggle('bg-amber-500/25', showOnlyFavs);
+      btn.classList.toggle('border-amber-400', showOnlyFavs);
       switchMainView('radar');
       renderDrops();
     }
@@ -1282,7 +1415,7 @@ ${drop.title}
     function setStatusTab(status, btn) {
       currentStatusTab = status;
       document.querySelectorAll('.status-tab').forEach(el => {
-        el.className = 'status-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap hover:border-orange-400/40';
+        el.className = 'status-tab surface-pill px-4 py-2 rounded-full text-xs font-bold bg-[#0d0f12] border border-white/10 text-gray-300 whitespace-nowrap hover:border-orange-400/40';
       });
       btn.className = 'status-tab active px-4 py-2 rounded-full text-xs font-extrabold btn-berry-copper text-white whitespace-nowrap';
       renderDrops();
@@ -1297,15 +1430,9 @@ ${drop.title}
     }
 
     function getStatusBadgeStyle(status) {
-      if (status === 'Restock-Radar') return 'bg-amber-500/15 text-amber-300 border border-amber-400/30';
-      if (status === 'Angekündigt') return 'bg-purple-500/20 text-purple-200 border border-purple-400/30';
-      return 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
-    }
-
-    function getCardBarClass(status) {
-      if (status === 'Restock-Radar') return 'card-bar-restock';
-      if (status === 'Angekündigt') return 'card-bar-announced';
-      return 'card-bar-preorder';
+      if (status === 'Restock-Radar') return 'bg-amber-500/12 text-amber-300 border border-amber-400/30';
+      if (status === 'Angekündigt') return 'bg-purple-500/15 text-purple-200 border border-purple-400/30';
+      return 'bg-emerald-500/12 text-emerald-300 border border-emerald-400/30';
     }
 
     function getUvpBadgeHtml(drop) {
@@ -1313,7 +1440,7 @@ ${drop.title}
       const label = drop.uvpBadge || '🟢 UVP-Fair';
       const style = isWarn
         ? 'bg-orange-500/15 text-orange-300 border border-orange-400/35'
-        : 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
+        : 'bg-emerald-500/12 text-emerald-300 border border-emerald-400/30';
       return `<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-extrabold ${style}">${label}</span>`;
     }
 
@@ -1321,38 +1448,38 @@ ${drop.title}
       const isFav = favorites.includes(drop.id);
       const isReleased = drop.isoDate < getTodayIso();
       return `
-        <article style="animation-delay: ${idx * 35}ms;" class="glass-card ${getCardBarClass(drop.status)} drop-card-anim rounded-3xl p-5 hover:border-orange-400/45">
+        <article style="animation-delay: ${idx * 30}ms;" class="clean-card drop-card-anim rounded-3xl p-5">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${getStatusBadgeStyle(drop.status)}">
                 <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
                 ${drop.status}
               </span>
-              ${isReleased ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-purple-200/70">Erschienen</span>' : ''}
+              ${isReleased ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-gray-300">Erschienen</span>' : ''}
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="shareDrop('${drop.id}')" title="Set teilen" aria-label="Set teilen" class="w-9 h-9 rounded-full bg-white/5 hover:bg-orange-500/20 flex items-center justify-center text-sm text-purple-200/80 hover:text-orange-200 transition">
+              <button onclick="shareDrop('${drop.id}')" title="Set teilen" aria-label="Set teilen" class="w-9 h-9 rounded-full bg-white/5 hover:bg-orange-500/20 flex items-center justify-center text-sm text-gray-300 hover:text-orange-200 transition">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>
               </button>
-              <button onclick="toggleFavorite('${drop.id}')" title="Auf Merkliste" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-lg transition ${isFav ? 'text-amber-400' : 'text-purple-300/40'}">
+              <button onclick="toggleFavorite('${drop.id}')" title="Auf Merkliste" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-lg transition ${isFav ? 'text-amber-400' : 'text-gray-500'}">
                 ★
               </button>
             </div>
           </div>
 
-          <div class="text-[11px] font-extrabold tracking-wide text-orange-300/90 mb-1">
+          <div class="text-[11px] font-extrabold tracking-wide text-gray-400 mb-1">
             ${drop.code}
           </div>
           <h2 class="text-lg font-black text-white leading-snug mb-2">
             ${drop.title}
           </h2>
-          <p class="text-xs sm:text-sm text-purple-200/75 leading-relaxed mb-4">
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
             ${drop.desc}
           </p>
 
           <div class="pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-purple-300/60">DE-RELEASE</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">DE-RELEASE</div>
               <div class="text-sm font-extrabold text-white">${drop.dateLabel}</div>
             </div>
 
@@ -1363,7 +1490,7 @@ ${drop.title}
                 </div>
                 <div class="text-base font-black text-orange-300">${drop.uvp}</div>
               </div>
-              <button onclick="openDetailModal('${drop.id}')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-orange-500/25 border border-white/10 hover:border-orange-400/40 text-xs font-bold text-white transition">
+              <button onclick="openDetailModal('${drop.id}')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-orange-500/20 border border-white/10 hover:border-orange-400/40 text-xs font-bold text-white transition">
                 Händler ↗
               </button>
             </div>
@@ -1401,8 +1528,8 @@ ${drop.title}
       const container = document.getElementById('dropList');
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="glass-card rounded-3xl p-8 text-center">
-            <p class="text-sm font-bold text-purple-200/70">Keine Releases für diesen Filter gefunden.</p>
+          <div class="clean-card rounded-3xl p-8 text-center">
+            <p class="text-sm font-bold text-gray-400">Keine Releases für diesen Filter gefunden.</p>
           </div>
         `;
         return;
@@ -1411,7 +1538,6 @@ ${drop.title}
       container.innerHTML = filtered.map((drop, idx) => renderDropCard(drop, idx)).join('');
     }
 
-    /* KALENDER-LOGIK */
     function changeCalMonth(delta) {
       calMonth += delta;
       if (calMonth > 11) { calMonth = 0; calYear += 1; }
@@ -1476,7 +1602,7 @@ ${drop.title}
               ? 'bg-[#8e2458] border-orange-300 text-white font-black'
               : hasDrops
                 ? 'bg-orange-500/15 border-orange-400/45 text-white font-extrabold hover:border-orange-300'
-                : 'bg-[#110b17] border-white/5 text-purple-200/60 font-semibold hover:border-white/20'
+                : 'surface-pill bg-[#0d0f12] border-white/5 text-gray-400 font-semibold hover:border-white/20'
           }">
             <span class="text-xs leading-none">${day}</span>
             ${dotHtml}
@@ -1496,8 +1622,8 @@ ${drop.title}
       const listEl = document.getElementById('calMonthDrops');
       if (listDrops.length === 0) {
         listEl.innerHTML = `
-          <div class="glass-card rounded-3xl p-6 text-center">
-            <p class="text-xs font-bold text-purple-200/65">Keine eingetragenen Drops für diesen Zeitraum.</p>
+          <div class="clean-card rounded-3xl p-6 text-center">
+            <p class="text-xs font-bold text-gray-400">Keine eingetragenen Drops für diesen Zeitraum.</p>
           </div>
         `;
       } else {
@@ -1505,11 +1631,10 @@ ${drop.title}
       }
     }
 
-    /* ZUBEHÖR & SCHUTZ LOGIK */
     function setGearFilter(cat, btn) {
       currentGearCat = cat;
       document.querySelectorAll('.gear-tab').forEach(el => {
-        el.className = 'gear-tab px-4 py-2 rounded-full text-xs font-bold bg-[#160f1c] border border-white/10 text-purple-200/75 whitespace-nowrap';
+        el.className = 'gear-tab surface-pill px-4 py-2 rounded-full text-xs font-bold bg-[#151820] border border-white/10 text-gray-300 whitespace-nowrap';
       });
       btn.className = 'gear-tab px-4 py-2 rounded-full text-xs font-extrabold btn-berry-copper text-white whitespace-nowrap';
       renderGear();
@@ -1521,7 +1646,7 @@ ${drop.title}
         : gearItems.filter(g => g.category === currentGearCat);
 
       document.getElementById('gearList').innerHTML = items.map((g, idx) => `
-        <article style="animation-delay: ${idx * 35}ms;" class="glass-card drop-card-anim rounded-3xl p-5">
+        <article style="animation-delay: ${idx * 30}ms;" class="clean-card drop-card-anim rounded-3xl p-5">
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-orange-500/15 text-orange-300 border border-orange-400/30">
               ${g.category} • ${g.badge}
@@ -1529,15 +1654,15 @@ ${drop.title}
             <span class="text-xs font-black text-emerald-300">${g.price}</span>
           </div>
           <h3 class="text-base sm:text-lg font-black text-white mb-1.5">${g.title}</h3>
-          <p class="text-xs sm:text-sm text-purple-200/75 leading-relaxed mb-3">${g.desc}</p>
-          <div class="px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-[11px] text-purple-200/85 mb-4">
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-3">${g.desc}</p>
+          <div class="px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-[11px] text-gray-300 mb-4">
             💡 ${g.tip}
           </div>
           <div class="grid grid-cols-2 gap-2">
             <a href="${g.amazonUrl}" target="_blank" rel="noopener" onclick="trackShopClick()" class="py-2.5 px-3 rounded-xl btn-berry-copper text-center text-xs font-extrabold text-white">
               Amazon DE prüfen ↗
             </a>
-            <a href="${g.cardmarketUrl}" target="_blank" rel="noopener" onclick="trackShopClick()" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-center text-xs font-bold text-purple-100">
+            <a href="${g.cardmarketUrl}" target="_blank" rel="noopener" onclick="trackShopClick()" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-center text-xs font-bold text-gray-200">
               Cardmarket DE ↗
             </a>
           </div>
@@ -1573,26 +1698,26 @@ ${drop.title}
         const directFlag = r.isDirect && r.isDirect(drop);
         const linkBadge = directFlag
           ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/35 text-[9px] font-extrabold text-emerald-300">Direkt-Link</span>'
-          : '<span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/15 text-[9px] font-bold text-purple-200/65">Shop-Suche</span>';
+          : '<span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/15 text-[9px] font-bold text-gray-300">Shop-Suche</span>';
 
         return `
-          <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-black/50 border border-white/10 hover:border-orange-400/40 transition">
+          <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-black/45 border border-white/10 hover:border-orange-400/40 transition">
             <div class="min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-bold text-purple-100 truncate">
+                <span class="text-xs font-bold text-gray-200 truncate">
                   <span class="text-orange-400 mr-1">#${r.rank}</span>${r.name}
                 </span>
                 ${linkBadge}
               </div>
-              <div class="text-[10px] text-purple-300/65 mt-0.5">
-                <span class="text-emerald-300 font-semibold">${r.tag}</span> • Richtpreis: <span class="text-orange-200 font-bold">${drop.guidePrice || drop.uvp}</span>
+              <div class="text-[10px] text-gray-400 mt-0.5">
+                <span class="text-emerald-300 font-semibold">${r.tag}</span> • Richtpreis: <span class="text-orange-300 font-bold">${drop.guidePrice || drop.uvp}</span>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="selectQrShop('${shopUrl.replace(/'/g, "\'")}', '${r.name}')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-purple-100">
+              <button onclick="selectQrShop('${shopUrl.replace(/'/g, "\\'")}', '${r.name}')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-gray-200">
                 QR
               </button>
-              <a href="${shopUrl}" target="_blank" rel="noopener" onclick="trackShopClick()" class="px-2.5 py-1 rounded-lg bg-orange-500/20 hover:bg-orange-500/35 border border-orange-400/30 text-[10px] font-extrabold text-orange-200">
+              <a href="${shopUrl}" target="_blank" rel="noopener" onclick="trackShopClick()" class="px-2.5 py-1 rounded-lg bg-orange-500/20 hover:bg-orange-500/35 border border-orange-400/30 text-[10px] font-extrabold text-orange-300">
                 Zum Shop ↗
               </a>
             </div>
