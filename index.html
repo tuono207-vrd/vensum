@@ -234,12 +234,12 @@
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#0d0f12]/92 border-b border-white/10">
     <div class="max-w-2xl mx-auto px-4 pt-3 pb-2.5 space-y-2.5">
-      <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center justify-between gap-1.5 w-full">
         <!-- Klickbares Logo -> Zurück zur Grundstartseite -->
-        <button type="button" onclick="resetToHome()" title="Zurück zur Grundstartseite" class="brand-home-btn flex items-center gap-2.5 text-left cursor-pointer focus:outline-none transition min-w-0">
+        <button type="button" onclick="resetToHome()" title="Zurück zur Grundstartseite" class="brand-home-btn flex items-center gap-1.5 sm:gap-2.5 text-left cursor-pointer focus:outline-none transition min-w-0 shrink">
           <div class="logo-3d-wrapper shrink-0">
-            <div class="logo-3d-box">
-              <svg class="logo-v-svg w-8 h-8" viewBox="0 0 36 36" fill="none">
+            <div class="logo-3d-box w-9 h-9 sm:w-11 sm:h-11">
+              <svg class="logo-v-svg w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 36 36" fill="none">
                 <defs>
                   <linearGradient id="vGoldFrame" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#f3b27a"/>
@@ -262,34 +262,34 @@
               </svg>
             </div>
           </div>
-          <div class="px-3 py-1 rounded-2xl surface-pill bg-[#151820] border border-white/10 transition">
-            <div class="flex items-center gap-1.5">
-              <span class="text-base sm:text-lg font-black tracking-tight text-[#a82867]">VensuM.</span>
+          <div class="px-2 sm:px-3 py-1 rounded-xl sm:rounded-2xl surface-pill bg-[#151820] border border-white/10 transition min-w-0">
+            <div class="flex items-center">
+              <span class="text-sm sm:text-lg font-black tracking-tight text-[#a82867] whitespace-nowrap">VensuM.</span>
             </div>
-            <p class="text-[11px] font-medium tracking-widest text-[#d97742] -mt-0.5">release.drop</p>
+            <p class="text-[9px] sm:text-[11px] font-medium tracking-wider sm:tracking-widest text-[#d97742] -mt-0.5 whitespace-nowrap">release.drop</p>
           </div>
         </button>
 
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="favFilterBtn" onclick="toggleFavFilter()" title="Merkliste" class="surface-pill flex items-center gap-1 px-2.5 py-2 rounded-full bg-[#151820] border border-white/10 text-amber-300 text-xs font-bold transition hover:border-amber-400/40">
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <button id="favFilterBtn" onclick="toggleFavFilter()" title="Merkliste" class="surface-pill flex items-center gap-1 px-2 sm:px-2.5 h-8 sm:h-9 rounded-full bg-[#151820] border border-white/10 text-amber-300 text-xs font-bold transition hover:border-amber-400/40 shrink-0">
             <span>★</span>
-            <span id="favCount" class="px-1.5 py-0.5 rounded-full bg-amber-500/15 text-[11px] text-amber-300">0</span>
+            <span id="favCount" class="px-1 py-0.5 rounded-full bg-amber-500/15 text-[10px] sm:text-[11px] text-amber-300">0</span>
           </button>
-          <button id="themeToggleBtn" onclick="toggleTheme()" title="Hell-/Dunkelmodus wechseln" aria-label="Hell-/Dunkelmodus wechseln" class="surface-pill w-9 h-9 rounded-full bg-[#151820] border border-white/10 text-gray-300 flex items-center justify-center hover:border-orange-400/40 transition">
-            <span id="themeIcon" class="text-sm">☀️</span>
+          <button id="themeToggleBtn" onclick="toggleTheme()" title="Hell-/Dunkelmodus wechseln" aria-label="Hell-/Dunkelmodus wechseln" class="surface-pill w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#151820] border border-white/10 text-gray-300 flex items-center justify-center hover:border-orange-400/40 transition shrink-0">
+            <span id="themeIcon" class="text-xs sm:text-sm">☀️</span>
           </button>
-          <button onclick="openAddModal()" title="Eigenen Release / Fund eintragen" class="w-9 h-9 rounded-full bg-[#8e2458]/25 border border-[#8e2458]/50 text-[#f29d6d] font-bold text-lg flex items-center justify-center hover:bg-[#8e2458]/40 transition">
+          <button onclick="openAddModal()" title="Eigenen Release / Fund eintragen" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#8e2458]/25 border border-[#8e2458]/50 text-[#f29d6d] font-bold text-base sm:text-lg flex items-center justify-center hover:bg-[#8e2458]/40 transition shrink-0">
             +
           </button>
-          <button onclick="openStatsModal()" title="Radar-Statistik & Besucherzähler" class="surface-pill w-9 h-9 rounded-full bg-[#151820] border border-white/10 text-gray-300 flex items-center justify-center hover:border-orange-400/40 transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <button onclick="openStatsModal()" title="Radar-Statistik & Besucherzähler" class="surface-pill w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#151820] border border-white/10 text-gray-300 flex items-center justify-center hover:border-orange-400/40 transition shrink-0">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="20" x2="18" y2="10"></line>
               <line x1="12" y1="20" x2="12" y2="4"></line>
               <line x1="6" y1="20" x2="6" y2="14"></line>
             </svg>
           </button>
-          <button onclick="shareSite()" title="Seite teilen" aria-label="Seite teilen" class="surface-pill w-9 h-9 rounded-full bg-[#151820] border border-white/10 text-gray-300 flex items-center justify-center hover:border-orange-400/40 transition">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button onclick="shareSite()" title="Seite teilen" aria-label="Seite teilen" class="surface-pill w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#151820] border border-white/10 text-gray-300 flex items-center justify-center hover:border-orange-400/40 transition shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="18" cy="5" r="3"/>
               <circle cx="6" cy="12" r="3"/>
               <circle cx="18" cy="19" r="3"/>
@@ -609,7 +609,7 @@
         </a>
       </div>
       <p class="text-[10px] text-gray-500">
-        VensuM. release.drop • <span class="text-orange-300 font-bold">Version 2.0</span> • Alle Angaben &amp; UVP-Preise ohne Gewähr
+        VensuM. release.drop • <span class="text-orange-300 font-bold">Version 2.1</span> • Alle Angaben &amp; UVP-Preise ohne Gewähr
       </p>
     </footer>
 
@@ -1074,7 +1074,7 @@
         desc: "Säure- und PVC-freie weiche Schutzhüllen (z. B. Ultra PRO oder Dragon Shield Clear). Jede wertvolle Holo-, EX- oder Full-Art-Karte sollte sofort nach dem Ziehen zuerst in einen Sleeve.",
         price: "2,99 € – 4,99 €",
         tip: "Tipp: Nie Karten ohne Penny Sleeve direkt in einen Toploader schieben, sonst verkratzt die Oberfläche!",
-        amazonUrl: "https://www.amazon.de/s?k=Ultra+Pro+Penny+Sleeves+Pokemon",
+        amazonUrl: "https://www.amazon.de/s?k=Ultra+Pro+Penny+Sleeves+100+Pack+Pokemon",
         cardmarketUrl: "https://www.cardmarket.com/de/Pokemon/Products/Sleeves"
       },
       {
