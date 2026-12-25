@@ -609,7 +609,7 @@
         </a>
       </div>
       <p class="text-[10px] text-gray-500">
-        VensuM. release.drop • <span class="text-orange-300 font-bold">Version 2.1</span> • Alle Angaben &amp; UVP-Preise ohne Gewähr
+        VensuM. release.drop • <span class="text-orange-300 font-bold">Version 2.2</span> • Alle Angaben &amp; UVP-Preise ohne Gewähr
       </p>
     </footer>
 
@@ -1198,8 +1198,26 @@
       updateStatsUI();
     }
 
+    let remoteDrops = null;
+
     function getAllDrops() {
-      return [...defaultDrops, ...customDrops];
+      const base = (Array.isArray(remoteDrops) && remoteDrops.length > 0) ? remoteDrops : defaultDrops;
+      return [...base, ...customDrops];
+    }
+
+    async function loadDropsFromJson() {
+      try {
+        const res = await fetch('./drops.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          remoteDrops = data;
+          renderDrops();
+          renderCalendar();
+        }
+      } catch (e) {
+        // Fallback auf eingebaute defaultDrops
+      }
     }
 
     function getTodayIso() {
@@ -1787,6 +1805,7 @@
     updateStatsUI();
     renderRetailers();
     renderDrops();
+    loadDropsFromJson();
   </script>
 </body>
 </html>
