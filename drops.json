@@ -178,5 +178,23 @@
     "searchQuery": "Pokemon Stapel Tin",
     "cardCornerUrl": "https://www.card-corner.de/pokemon-vorbestellung",
     "cardmarketUrl": "https://www.cardmarket.com/de/Pokemon/Products/Tins?language=3"
+  },
+  {
+    "id": "test-drop-2027",
+    "code": "TEST-DROP-2027 • DEUTSCH • KOLLEKTION & TIN",
+    "type": "Kollektion & Tin",
+    "status": "Vorbestellbar",
+    "title": "Test-Kollektion DE",
+    "desc": "Neuer deutscher Pokémon-TCG-Release im VensuM Radar.",
+    "isoDate": "2027-04-01",
+    "dateLabel": "01. April 2027",
+    "uvp": "24,99 €",
+    "guidePrice": "ab 24,99 €",
+    "uvpStatus": "fair",
+    "uvpBadge": "🟢 UVP-Fair",
+    "priceAdvice": "UVP-Check: Regulärer Preis liegt bei 24,99 €.",
+    "searchQuery": "Test-Kollektion DE",
+    "cardCornerUrl": "https://www.card-corner.de/pokemon-vorbestellung",
+    "cardmarketUrl": "https://www.cardmarket.com/de/Pokemon/Products/Box-Sets?language=3"
   }
 ]
