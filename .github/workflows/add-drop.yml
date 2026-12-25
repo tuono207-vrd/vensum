@@ -1,0 +1,162 @@
+name: VensuM Add Drop
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Eindeutige ID (z. B. me06-etb)"
+        required: true
+        type: string
+      title:
+        description: "Produktname (DE)"
+        required: true
+        type: string
+      iso_date:
+        description: "Release-Datum (YYYY-MM-DD)"
+        required: true
+        type: string
+      uvp:
+        description: "UVP (z. B. 54,99 €)"
+        required: true
+        type: string
+      status:
+        description: "Status"
+        required: true
+        default: "Vorbestellbar"
+        type: choice
+        options:
+          - Vorbestellbar
+          - Angekündigt
+          - Restock-Radar
+      type:
+        description: "Produktart"
+        required: true
+        default: "Kollektion & Tin"
+        type: choice
+        options:
+          - Kollektion & Tin
+          - Top-Trainer-Box
+          - Hauptset / Display
+          - Spezial-Erweiterung
+          - Blister & Bundle
+      desc:
+        description: "Kurzbeschreibung"
+        required: false
+        default: "Neuer deutscher Pokémon-TCG-Release im VensuM Radar."
+        type: string
+      search_query:
+        description: "Suchbegriff für Händler"
+        required: false
+        default: ""
+        type: string
+      card_corner_url:
+        description: "Optionaler Card-Corner Direktlink"
+        required: false
+        default: "https://www.card-corner.de/pokemon-vorbestellung"
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  add-drop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Append drop to drops.json
+        env:
+          DROP_ID: ${{ inputs.id }}
+          DROP_TITLE: ${{ inputs.title }}
+          DROP_DATE: ${{ inputs.iso_date }}
+          DROP_UVP: ${{ inputs.uvp }}
+          DROP_STATUS: ${{ inputs.status }}
+          DROP_TYPE: ${{ inputs.type }}
+          DROP_DESC: ${{ inputs.desc }}
+          DROP_QUERY: ${{ inputs.search_query }}
+          DROP_CC_URL: ${{ inputs.card_corner_url }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, re
+
+          drop_id = os.environ["DROP_ID"].strip()
+          title = os.environ["DROP_TITLE"].strip()
+          iso_date = os.environ["DROP_DATE"].strip()
+          uvp_raw = os.environ["DROP_UVP"].strip()
+          status = os.environ["DROP_STATUS"].strip()
+          ptype = os.environ["DROP_TYPE"].strip()
+          desc = os.environ["DROP_DESC"].strip()
+          query = (os.environ["DROP_QUERY"] or title).strip()
+          cc_url = (os.environ["DROP_CC_URL"] or "https://www.card-corner.de/pokemon-vorbestellung").strip()
+
+          assert re.match(r"^[a-z0-9-]+$", drop_id), "id darf nur Kleinbuchstaben, Zahlen und Bindestriche enthalten"
+          dt = datetime.date.fromisoformat(iso_date)
+
+          months = [
+              "Januar", "Februar", "März", "April", "Mai", "Juni",
+              "Juli", "August", "September", "Oktober", "November", "Dezember"
+          ]
+          date_label = f"{dt.day:02d}. {months[dt.month - 1]} {dt.year}"
+          uvp = uvp_raw if "€" in uvp_raw else f"{uvp_raw} €"
+
+          type_to_cm = {
+              "Top-Trainer-Box": "https://www.cardmarket.com/de/Pokemon/Products/Elite-Trainer-Boxes?language=3",
+              "Hauptset / Display": "https://www.cardmarket.com/de/Pokemon/Products/Booster-Boxes?language=3",
+              "Spezial-Erweiterung": "https://www.cardmarket.com/de/Pokemon/Products/Booster-Boxes?language=3",
+              "Blister & Bundle": "https://www.cardmarket.com/de/Pokemon/Products/Booster-Packs?language=3",
+              "Kollektion & Tin": "https://www.cardmarket.com/de/Pokemon/Products/Box-Sets?language=3",
+          }
+
+          with open("drops.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          assert isinstance(data, list), "drops.json muss ein Array sein"
+          assert all(item.get("id") != drop_id for item in data), f"ID {drop_id} existiert bereits"
+
+          entry = {
+              "id": drop_id,
+              "code": f"{drop_id.upper()} • DEUTSCH • {ptype.upper()}",
+              "type": ptype,
+              "status": status,
+              "title": title,
+              "desc": desc,
+              "isoDate": iso_date,
+              "dateLabel": date_label,
+              "uvp": uvp,
+              "guidePrice": f"ab {uvp}",
+              "uvpStatus": "fair",
+              "uvpBadge": "🟢 UVP-Fair",
+              "priceAdvice": f"UVP-Check: Regulärer Preis liegt bei {uvp}.",
+              "searchQuery": query,
+              "cardCornerUrl": cc_url,
+              "cardmarketUrl": type_to_cm.get(ptype, "https://www.cardmarket.com/de/Pokemon/Products/Sealed?language=3"),
+          }
+
+          data.append(entry)
+          data.sort(key=lambda x: x.get("isoDate", ""))
+
+          with open("drops.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+
+          print(f"Added {drop_id} ({iso_date})")
+          PY
+
+      - name: Open Pull Request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DROP_ID: ${{ inputs.id }}
+          DROP_DATE: ${{ inputs.iso_date }}
+        run: |
+          BRANCH="drop/${DROP_ID}-${DROP_DATE}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add drops.json
+          git commit -m "feat(drops): add ${DROP_ID}"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "Neuer Drop: ${DROP_ID} (${DROP_DATE})" \
+            --body "Automatisch per VensuM Add Drop Workflow in drops.json ergänzt."
