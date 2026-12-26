@@ -178,5 +178,13 @@
     "searchQuery": "Pokemon Stapel Tin",
     "cardCornerUrl": "https://www.card-corner.de/pokemon-vorbestellung",
     "cardmarketUrl": "https://www.cardmarket.com/de/Pokemon/Products/Tins?language=3"
+  },
+  {
+    "id": "test-drop-2",
+    "title": "Test Kollektion",
+    "iso_date": "2027-04-01",
+    "uvp": "24,99 €",
+    "status": "Vorbestellbar",
+    "type": "Display & Booster"
   }
 ]
