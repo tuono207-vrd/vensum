@@ -1211,7 +1211,7 @@
         if (!res.ok) return;
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
-          remoteDrops = data;
+          remoteDrops = data.filter(item => item.isoDate);
           renderDrops();
           renderCalendar();
         }
