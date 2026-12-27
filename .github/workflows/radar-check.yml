@@ -45,6 +45,8 @@ jobs:
                   return True
 
           for item in items:
+          if not item.get("isoDate")
+            continue
               # Falls du pro Shop-Link ein Array wie item["links"] hast, diese Schleife darauf anpassen
               url = item.get("url")
               fallback = item.get("fallback_url")
